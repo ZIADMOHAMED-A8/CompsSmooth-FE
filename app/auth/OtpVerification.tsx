@@ -111,15 +111,15 @@ export function OtpVerification({
 
   return (
     <form onSubmit={submit} className="mt-6 w-full min-w-0 max-w-full" aria-busy={busy}>
-      <p className="break-words text-[12px] leading-5 text-[#65738b]">
+      <p className="break-words text-[15px] leading-5 text-[#65738b]">
         Enter the six-digit verification code sent to <strong className="break-all font-semibold text-[#172033]">{email}</strong>.
       </p>
-      <button type="button" onClick={changeEmail} disabled={busy || changingEmail} className="mt-1 text-[11px] font-semibold text-[#c96a00] hover:underline disabled:opacity-50">
+      <button type="button" onClick={changeEmail} disabled={busy || changingEmail} className="mt-1 text-[14px] font-semibold text-[#c96a00] hover:underline disabled:opacity-50">
         {changingEmail ? "Clearing verification…" : "Change email"}
       </button>
 
       <fieldset className="mt-5 w-full min-w-0 border-0 p-0">
-        <legend className="mb-2 text-[10px] font-bold tracking-[0.08em] text-[#52627d]">VERIFICATION CODE</legend>
+        <legend className="mb-2 text-[13px] font-bold tracking-[0.08em] text-[#52627d]">VERIFICATION CODE</legend>
         <div className="grid w-full min-w-0 grid-cols-6 gap-1.5 sm:gap-2" role="group" aria-label="Six-digit verification code">
           {digits.map((digit, index) => (
             <input
@@ -136,23 +136,23 @@ export function OtpVerification({
               onChange={(event) => fillFrom(index, event.target.value)}
               onKeyDown={(event) => handleKeyDown(index, event)}
               onPaste={(event) => { event.preventDefault(); fillFrom(index, event.clipboardData.getData("text")); }}
-              className="h-12 w-full min-w-0 rounded-[6px] border border-[#d9e0ea] bg-white px-0 text-center text-[18px] font-semibold text-[#172033] outline-none transition focus:border-[#c96a00] focus:ring-2 focus:ring-[#c87512]/10 disabled:bg-[#f8f9fb]"
+              className="h-12 w-full min-w-0 rounded-[6px] border border-[#d9e0ea] bg-white px-0 text-center text-[22px] font-semibold text-[#172033] outline-none transition focus:border-[#c96a00] focus:ring-2 focus:ring-[#c87512]/10 disabled:bg-[#f8f9fb]"
             />
           ))}
         </div>
       </fieldset>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#65738b]">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[14px] text-[#65738b]">
         <span className="inline-flex items-center gap-1.5" aria-live="polite"><Clock3 size={14} /> Code expires in <strong className="font-semibold text-[#172033]">{remaining === null ? "15:00" : formatTime(remaining)}</strong></span>
         <button type="button" onClick={resend} disabled={(resendRemaining ?? 60) > 0 || resending || busy} className="font-semibold text-[#c96a00] hover:underline disabled:cursor-not-allowed disabled:text-[#8792a3] disabled:no-underline">
           {resending ? "Sending…" : resendRemaining === null ? "Resend in 01:00" : resendRemaining ? `Resend in ${formatTime(resendRemaining)}` : "Resend code"}
         </button>
       </div>
-      {remaining === 0 && <p className="mt-2 text-[11px] text-red-500">This code has expired. Request a new code to continue.</p>}
+      {remaining === 0 && <p className="mt-2 text-[14px] text-red-500">This code has expired. Request a new code to continue.</p>}
 
-      {(verification.error || error) && <p role="alert" className="mt-3 text-[11px] text-red-500">{verification.error?.message || error}</p>}
+      {(verification.error || error) && <p role="alert" className="mt-3 text-[14px] text-red-500">{verification.error?.message || error}</p>}
 
-      <button type="submit" disabled={busy || remaining === 0 || otp.length !== 6} className="mt-5 flex h-10 w-full items-center justify-center gap-1.5 rounded-[6px] bg-[#c96a00] text-[13px] font-semibold text-white transition hover:bg-[#b75f00] active:scale-[0.995] disabled:cursor-not-allowed disabled:opacity-60">
+      <button type="submit" disabled={busy || remaining === 0 || otp.length !== 6} className="mt-5 flex h-10 w-full items-center justify-center gap-1.5 rounded-[6px] bg-[#c96a00] text-[16px] font-semibold text-white transition hover:bg-[#b75f00] active:scale-[0.995] disabled:cursor-not-allowed disabled:opacity-60">
         {busy ? <><LoaderCircle size={16} className="animate-spin" /> Verifying…</> : <>Verify email <ArrowRight size={17} strokeWidth={2.3} /></>}
       </button>
     </form>

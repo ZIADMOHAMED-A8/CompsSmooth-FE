@@ -30,9 +30,6 @@ export function RunCompsForm() {
         defaultValues: {
             address: "",
             repairs: 0,
-            buying_costs: 0,
-            holding_costs: 0,
-            selling_costs: 0,
             desired_profit: 0,
         },
     });
@@ -45,15 +42,15 @@ export function RunCompsForm() {
         <section className="rounded-[4px] border border-[#dce2e8] bg-white p-5">
             {/* Header */}
             <div className="mb-4">
-                <p className="text-[8px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
                     Algorithmic Valuation Engine
                 </p>
 
-                <h2 className="mt-1 text-[16px] font-semibold tracking-tight text-[#18212f]">
+                <h2 className="mt-1 text-[20px] font-semibold tracking-tight text-[#18212f]">
                     Underwrite any commercial or residential parcel in seconds
                 </h2>
 
-                <p className="mt-1 text-[9px] text-[#8a94a1]">
+                <p className="mt-1 text-[12px] text-[#8a94a1]">
                     Enter the property details and acquisition assumptions.
                 </p>
             </div>
@@ -63,7 +60,7 @@ export function RunCompsForm() {
                 <div>
                     <label
                         htmlFor="address"
-                        className="mb-1.5 block text-[9px] font-medium text-[#4f5b69]"
+                        className="mb-1.5 block text-[12px] font-medium text-[#4f5b69]"
                     >
                         Property Address
                     </label>
@@ -80,13 +77,13 @@ export function RunCompsForm() {
                                 type="text"
                                 placeholder="Enter full address"
                                 {...register("address")}
-                                className="w-full bg-transparent text-[10px] text-[#263241] outline-none placeholder:text-[#a0a8b2]"
+                                className="w-full bg-transparent text-[13px] text-[#263241] outline-none placeholder:text-[#a0a8b2]"
                             />
                         </div>
                     </div>
 
                     {errors.address && (
-                        <p className="mt-1 text-[8px] text-red-500">
+                        <p className="mt-1 text-[11px] text-red-500">
                             {errors.address.message}
                         </p>
                     )}
@@ -99,27 +96,6 @@ export function RunCompsForm() {
                         name="repairs"
                         register={register}
                         error={errors.repairs?.message}
-                    />
-
-                    <MoneyInput
-                        label="Buying Costs"
-                        name="buying_costs"
-                        register={register}
-                        error={errors.buying_costs?.message}
-                    />
-
-                    <MoneyInput
-                        label="Holding Costs"
-                        name="holding_costs"
-                        register={register}
-                        error={errors.holding_costs?.message}
-                    />
-
-                    <MoneyInput
-                        label="Selling Costs"
-                        name="selling_costs"
-                        register={register}
-                        error={errors.selling_costs?.message}
                     />
 
                     <MoneyInput
@@ -139,7 +115,7 @@ export function RunCompsForm() {
             items-center justify-center gap-1.5
             rounded-[4px]
             bg-[#c96a00]
-            text-[9px] font-semibold
+            text-[12px] font-semibold
             text-white
             transition
             hover:bg-[#b75f00]
@@ -165,7 +141,7 @@ export function RunCompsForm() {
                 )}
 
                 {runComps.isError && (
-                    <p className="text-[9px] text-red-500">
+                    <p className="text-[12px] text-red-500">
                         {runComps.error.message}
                     </p>
                 )}
@@ -178,9 +154,6 @@ interface MoneyInputProps {
     label: string;
     name:
     | "repairs"
-    | "buying_costs"
-    | "holding_costs"
-    | "selling_costs"
     | "desired_profit";
     register: UseFormRegister<RunCompsInput>;
     error?: string;
@@ -196,13 +169,13 @@ function MoneyInput({
         <div>
             <label
                 htmlFor={name}
-                className="mb-1.5 block text-[9px] font-medium text-[#4f5b69]"
+                className="mb-1.5 block text-[12px] font-medium text-[#4f5b69]"
             >
                 {label}
             </label>
 
             <div className="flex h-9 items-center rounded-[4px] border border-[#cfd7df] bg-white px-2.5 focus-within:border-[#c96a00]">
-                <span className="mr-1 text-[9px] text-[#9aa2ad]">
+                <span className="mr-1 text-[12px] text-[#9aa2ad]">
                     $
                 </span>
 
@@ -212,12 +185,12 @@ function MoneyInput({
                     min="0"
                     step="any"
                     {...register(name)}
-                    className="w-full bg-transparent text-[10px] outline-none"
+                    className="w-full bg-transparent text-[13px] outline-none"
                 />
             </div>
 
             {error && (
-                <p className="mt-1 text-[8px] text-red-500">
+                <p className="mt-1 text-[11px] text-red-500">
                     {error}
                 </p>
             )}

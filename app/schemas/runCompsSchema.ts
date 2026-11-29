@@ -17,9 +17,6 @@ const addressSchema = z
 export const runCompsSchema = z.object({
   address: addressSchema,
   repairs: moneySchema,
-  buying_costs: moneySchema,
-  holding_costs: moneySchema,
-  selling_costs: moneySchema,
   desired_profit: moneySchema,
 });
 

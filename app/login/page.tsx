@@ -13,7 +13,7 @@ export default function LoginPage() {
     <main className="min-h-screen bg-[#f8f9fb] px-5 py-7 text-[#172033]">
       {/* Top architecture label */}
       <div className="flex justify-center">
-        <div className="flex items-center gap-2 text-[10px] font-medium tracking-[0.16em] text-[#63728c]">
+        <div className="flex items-center gap-2 text-[13px] font-medium tracking-[0.16em] text-[#63728c]">
           <span className="h-2 w-2 rounded-full bg-[#d99a50]" />
           COMPSMOOTH TERMINAL ARCHITECTURE
         </div>

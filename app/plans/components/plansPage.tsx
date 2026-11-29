@@ -41,7 +41,7 @@ export function PlansPage() {
 
         <div className="mx-auto max-w-[1150px] px-5 py-10">
           <div className="rounded-[6px] border border-red-200 bg-red-50 p-4 text-center">
-            <p className="text-[12px] text-red-600">
+            <p className="text-[15px] text-red-600">
               {error.message}
             </p>
           </div>
@@ -75,7 +75,7 @@ function PlansHeader() {
         <div className="flex items-center gap-2">
           <div className="h-2.5 w-2.5 rotate-45 border border-[#c96a00]" />
 
-          <h1 className="text-[15px] font-bold text-[#172033]">
+          <h1 className="text-[18px] font-bold text-[#172033]">
             Institutional Appraisal Tiers
           </h1>
         </div>

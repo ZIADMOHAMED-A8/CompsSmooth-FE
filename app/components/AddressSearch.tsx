@@ -24,15 +24,15 @@ export function AddressSearch() {
   return (
     <section className="rounded-[4px] border border-[#dce2e8] bg-white p-5">
       <div className="mb-4">
-        <p className="text-[8px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
           Algorithmic Valuation Engine
         </p>
 
-        <h2 className="mt-1 text-[16px] font-semibold tracking-tight text-[#18212f]">
+        <h2 className="mt-1 text-[20px] font-semibold tracking-tight text-[#18212f]">
           Underwrite any commercial or residential parcel in seconds
         </h2>
 
-        <p className="mt-1 text-[9px] text-[#8a94a1]">
+        <p className="mt-1 text-[12px] text-[#8a94a1]">
           Enter a property address to begin the valuation analysis.
         </p>
       </div>
@@ -50,7 +50,7 @@ export function AddressSearch() {
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Enter parcel number, street address, or natural language search..."
-              className="w-full bg-transparent text-[10px] text-[#263241] outline-none placeholder:text-[#a0a8b2]"
+              className="w-full bg-transparent text-[13px] text-[#263241] outline-none placeholder:text-[#a0a8b2]"
             />
           </div>
 
@@ -63,7 +63,7 @@ export function AddressSearch() {
               flex w-[92px]
               items-center justify-center gap-1.5
               bg-[#c96a00]
-              text-[9px] font-semibold
+              text-[12px] font-semibold
               text-white
               transition
               hover:bg-[#b75f00]
@@ -84,7 +84,7 @@ export function AddressSearch() {
       </form>
 
       {searchAddress.isError && (
-        <p className="mt-2 text-[9px] text-red-500">
+        <p className="mt-2 text-[12px] text-red-500">
           {searchAddress.error.message}
         </p>
       )}

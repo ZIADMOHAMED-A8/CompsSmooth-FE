@@ -7,7 +7,7 @@ export function SSOButtons() {
       <div className="flex items-center gap-2">
         <div className="h-px flex-1 bg-[#dce2ea]" />
 
-        <span className="text-[9px] font-medium tracking-[0.08em] text-[#65738b]">
+        <span className="text-[12px] font-medium tracking-[0.08em] text-[#65738b]">
           INSTITUTIONAL SINGLE SIGN-ON
         </span>
 
@@ -24,12 +24,12 @@ export function SSOButtons() {
             rounded-[5px]
             border border-[#d9e0ea]
             bg-white
-            text-[11px] font-semibold text-[#273246]
+            text-[14px] font-semibold text-[#273246]
             transition
             hover:bg-[#f8f9fb]
           "
         >
-          <span className="text-[14px] font-bold">G</span>
+          <span className="text-[17px] font-bold">G</span>
           Google SSO
         </button>
 
@@ -41,7 +41,7 @@ export function SSOButtons() {
             rounded-[5px]
             border border-[#d9e0ea]
             bg-white
-            text-[11px] font-semibold text-[#273246]
+            text-[14px] font-semibold text-[#273246]
             transition
             hover:bg-[#f8f9fb]
           "

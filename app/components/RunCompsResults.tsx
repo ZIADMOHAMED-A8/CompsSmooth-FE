@@ -54,21 +54,21 @@ export function RunCompsResults({
       <div className="border-b border-[#e6e9ed] px-4 py-3">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[8px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
               Valuation Result
             </p>
 
-            <h3 className="mt-1 text-[13px] font-semibold text-[#18212f]">
+            <h3 className="mt-1 text-[16px] font-semibold text-[#18212f]">
               {property.address}
             </h3>
 
-            <div className="mt-1 flex items-center gap-1 text-[8px] text-[#8a94a1]">
+            <div className="mt-1 flex items-center gap-1 text-[11px] text-[#8a94a1]">
               <MapPin size={9} />
               {property.city}, {property.state} {property.zip}
             </div>
           </div>
 
-          <span className="rounded-full bg-[#eef7f1] px-2 py-1 text-[8px] font-semibold text-[#178848]">
+          <span className="rounded-full bg-[#eef7f1] px-2 py-1 text-[11px] font-semibold text-[#178848]">
             {comps.confidence.label} CONFIDENCE
           </span>
         </div>
@@ -97,7 +97,7 @@ export function RunCompsResults({
       <div className="grid grid-cols-2 gap-4 border-b border-[#e6e9ed] p-4">
         {/* Subject Property */}
         <div>
-          <p className="text-[8px] font-semibold uppercase tracking-wide text-[#9099a6]">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#9099a6]">
             Subject Property
           </p>
 
@@ -121,7 +121,7 @@ export function RunCompsResults({
 
         {/* Analysis */}
         <div>
-          <p className="text-[8px] font-semibold uppercase tracking-wide text-[#9099a6]">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#9099a6]">
             Analysis
           </p>
 
@@ -152,17 +152,17 @@ export function RunCompsResults({
       <div>
         <div className="flex items-center justify-between border-b border-[#e6e9ed] px-4 py-3">
           <div>
-            <h4 className="text-[10px] font-semibold text-[#263241]">
+            <h4 className="text-[13px] font-semibold text-[#263241]">
               Comparable Properties
             </h4>
 
-            <p className="mt-0.5 text-[8px] text-[#9099a6]">
+            <p className="mt-0.5 text-[11px] text-[#9099a6]">
               {comps.comps_used} properties used in valuation
             </p>
           </div>
 
           {(radius !== undefined || days !== undefined) && (
-            <span className="text-[8px] text-[#9099a6]">
+            <span className="text-[11px] text-[#9099a6]">
               {[
                 radius !== undefined ? `${radius} mi radius` : null,
                 days !== undefined ? `${days} day lookback` : null,
@@ -205,12 +205,12 @@ function SummaryCard({
         highlighted ? "bg-[#fffaf3]" : "bg-white"
       }`}
     >
-      <p className="text-[8px] font-medium text-[#9099a6]">
+      <p className="text-[11px] font-medium text-[#9099a6]">
         {label}
       </p>
 
       <p
-        className={`mt-1 text-[14px] font-semibold ${
+        className={`mt-1 text-[17px] font-semibold ${
           highlighted ? "text-[#c46d00]" : "text-[#18212f]"
         }`}
       >
@@ -233,11 +233,11 @@ function PropertyStat({
 }) {
   return (
     <div>
-      <p className="text-[8px] text-[#9099a6]">
+      <p className="text-[11px] text-[#9099a6]">
         {label}
       </p>
 
-      <p className="mt-0.5 text-[10px] font-semibold text-[#263241]">
+      <p className="mt-0.5 text-[13px] font-semibold text-[#263241]">
         {value}
       </p>
     </div>
@@ -262,7 +262,7 @@ function CompRow({
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h5 className="truncate text-[10px] font-semibold text-[#263241]">
+            <h5 className="truncate text-[13px] font-semibold text-[#263241]">
               {comp.formatted_address}
             </h5>
 
@@ -278,7 +278,7 @@ function CompRow({
             )}
           </div>
 
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[8px] text-[#9099a6]">
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#9099a6]">
             <span>{comp.beds} beds</span>
 
             <span>{baths} baths</span>
@@ -294,11 +294,11 @@ function CompRow({
         </div>
 
         <div className="shrink-0 text-right">
-          <p className="text-[10px] font-semibold text-[#18212f]">
+          <p className="text-[13px] font-semibold text-[#18212f]">
             {formatCurrency(salePrice)}
           </p>
 
-          <p className="mt-0.5 text-[8px] text-[#9099a6]">
+          <p className="mt-0.5 text-[11px] text-[#9099a6]">
             {pricePerSqft
               ? `$${Math.round(pricePerSqft)}/sqft`
               : "--"}
@@ -307,14 +307,14 @@ function CompRow({
       </div>
 
       <div className="mt-2 flex items-center justify-between">
-        <span className="text-[8px] text-[#9099a6]">
+        <span className="text-[11px] text-[#9099a6]">
           {comp.status}
           {comp.sale_date
             ? ` - ${new Date(comp.sale_date).toLocaleDateString()}`
             : ""}
         </span>
 
-        <span className="text-[8px] font-medium text-[#6f7a87]">
+        <span className="text-[11px] font-medium text-[#6f7a87]">
           Score {comp.score.toFixed(1)}
         </span>
       </div>

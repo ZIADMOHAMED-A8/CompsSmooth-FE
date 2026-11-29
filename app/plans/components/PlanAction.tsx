@@ -50,7 +50,7 @@ if (plan.plan === "ENTERPRISE") {
         items-center justify-center gap-1.5
         rounded-[4px]
         bg-[#c96a00]
-        text-[10px] font-semibold
+        text-[13px] font-semibold
         text-white
         transition
         hover:bg-[#b75f00]
@@ -75,7 +75,7 @@ if (plan.plan === "ENTERPRISE") {
         items-center justify-center gap-1.5
         rounded-[4px]
         bg-[#c96a00]
-        text-[10px] font-semibold
+        text-[13px] font-semibold
         text-white
         transition
         hover:bg-[#b75f00]

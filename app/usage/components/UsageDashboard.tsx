@@ -42,7 +42,7 @@ export function UsageDashboard() {
   if (isError || !data) {
     return (
       <div className="rounded-[4px] border border-[#e2e6ea] bg-white px-4 py-8 text-center">
-        <p className="text-[10px] text-red-500">
+        <p className="text-[13px] text-red-500">
           {error instanceof Error
             ? error.message
             : "Failed to load usage data."}
@@ -67,11 +67,11 @@ export function UsageDashboard() {
     <div className="space-y-4">
       {/* Header */}
       <div>
-        <h1 className="text-[16px] font-semibold text-[#18212f]">
+        <h1 className="text-[20px] font-semibold text-[#18212f]">
           Usage
         </h1>
 
-        <p className="mt-0.5 text-[9px] text-[#9099a6]">
+        <p className="mt-0.5 text-[12px] text-[#9099a6]">
           Track your monthly usage and plan limits.
         </p>
       </div>

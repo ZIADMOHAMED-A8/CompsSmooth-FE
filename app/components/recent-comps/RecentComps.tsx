@@ -33,21 +33,21 @@ export function RecentComps({
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#e6e9ed] px-4 py-3">
         <div>
-          <p className="text-[8px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
             Recent Comps
           </p>
 
-          <h3 className="mt-1 text-[13px] font-semibold text-[#18212f]">
+          <h3 className="mt-1 text-[16px] font-semibold text-[#18212f]">
             Recent Properties
           </h3>
 
-          <p className="mt-0.5 text-[8px] text-[#9099a6]">
+          <p className="mt-0.5 text-[11px] text-[#9099a6]">
             Your recently analyzed properties
           </p>
         </div>
 
         {isFetching && !isLoading && (
-          <span className="text-[8px] text-[#9099a6]">
+          <span className="text-[11px] text-[#9099a6]">
             Loading...
           </span>
         )}
@@ -59,7 +59,7 @@ export function RecentComps({
       {/* Error */}
       {isError && !isLoading && (
         <div className="px-4 py-8 text-center">
-          <p className="text-[9px] text-red-500">
+          <p className="text-[12px] text-red-500">
             {error instanceof Error
               ? error.message
               : "Failed to load recent comps."}
@@ -137,7 +137,7 @@ function RecentCompRow({
       <div className="flex items-center justify-between gap-6">
         {/* Property Info */}
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[10px] font-semibold text-[#263241]">
+          <p className="truncate text-[13px] font-semibold text-[#263241]">
             {address}
           </p>
 
@@ -158,11 +158,11 @@ function RecentCompRow({
 
         {/* MAO */}
         <div className="shrink-0 text-right">
-          <p className="text-[7px] font-semibold uppercase tracking-[0.08em] text-[#9099a6]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#9099a6]">
             MAO
           </p>
 
-          <p className="mt-0.5 text-[13px] font-semibold text-[#18212f]">
+          <p className="mt-0.5 text-[16px] font-semibold text-[#18212f]">
             {mao !== null
               ? new Intl.NumberFormat("en-US", {
                   style: "currency",
@@ -186,11 +186,11 @@ function PropertyMeta({
 }) {
   return (
     <div className="flex items-center gap-1">
-      <span className="text-[8px] text-[#9099a6]">
+      <span className="text-[11px] text-[#9099a6]">
         {label}
       </span>
 
-      <span className="text-[9px] font-medium text-[#4b5563]">
+      <span className="text-[12px] font-medium text-[#4b5563]">
         {value}
       </span>
     </div>
