@@ -18,7 +18,7 @@ export function RecentCompsPagination({
 }: RecentCompsPaginationProps) {
   return (
     <div className="flex items-center justify-between border-t border-[#e6e9ed] px-4 py-3">
-      <p className="text-[8px] text-[#9099a6]">
+      <p className="text-[11px] text-[#9099a6]">
         Page {pagination.page} of{" "}
         {pagination.totalPages || 1}
       </p>

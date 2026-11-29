@@ -55,13 +55,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             lg:flex
           "
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg  text-[15px] font-bold text-[#c96a00]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg  text-[18px] font-bold text-[#c96a00]">
             C
           </span>
 
           <span
             className="
-              whitespace-nowrap text-[14px] font-semibold
+              whitespace-nowrap text-[17px] font-semibold
               tracking-[-0.03em] text-[#18212f]
               opacity-0 transition-opacity delay-75
               group-hover/sidebar:opacity-100
@@ -77,7 +77,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <p
             className="
               mb-2 hidden h-4 overflow-hidden whitespace-nowrap
-              px-2 text-[9px] font-semibold uppercase
+              px-2 text-[12px] font-semibold uppercase
               tracking-[0.12em] text-[#a1a9b4]
               opacity-0 transition-opacity
               group-hover/sidebar:opacity-100
@@ -111,11 +111,11 @@ export function AppShell({ children }: { children: ReactNode }) {
                     flex h-[58px] min-w-0 flex-1 flex-col
                     items-center justify-center gap-1
                     overflow-hidden rounded-md px-1
-                    text-[9px] font-medium transition-colors
+                    text-[12px] font-medium transition-colors
 
                     lg:h-10 lg:w-full lg:flex-row
                     lg:flex-none lg:justify-start
-                    lg:gap-3 lg:px-[13px] lg:text-[12px]
+                    lg:gap-3 lg:px-[13px] lg:text-[15px]
 
                     ${
                       active
@@ -177,13 +177,13 @@ export function AppShell({ children }: { children: ReactNode }) {
               flex h-[58px] w-[58px] flex-col
               items-center justify-center gap-1
               overflow-hidden rounded-md
-              text-[8px] font-medium text-[#687384]
+              text-[11px] font-medium text-[#687384]
               transition-colors
               hover:bg-[#fff1ed] hover:text-[#b54730]
 
               lg:h-10 lg:w-full lg:flex-row
               lg:justify-start lg:gap-3
-              lg:px-[13px] lg:text-left lg:text-[12px]
+              lg:px-[13px] lg:text-left lg:text-[15px]
             "
           >
             <LogOut

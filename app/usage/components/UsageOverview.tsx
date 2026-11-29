@@ -21,16 +21,16 @@ export function UsageOverview({
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#e6e9ed] px-4 py-3">
         <div>
-          <p className="text-[8px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
             Usage Overview
           </p>
 
-          <h2 className="mt-1 text-[12px] font-semibold text-[#263241]">
+          <h2 className="mt-1 text-[15px] font-semibold text-[#263241]">
             Monthly Request Usage
           </h2>
         </div>
 
-        <span className="rounded-full bg-[#f3f6f8] px-2 py-1 text-[7px] font-medium uppercase text-[#687382]">
+        <span className="rounded-full bg-[#f3f6f8] px-2 py-1 text-[10px] font-medium uppercase text-[#687382]">
           {planName}
         </span>
       </div>
@@ -39,24 +39,24 @@ export function UsageOverview({
       <div className="p-4">
         <div className="flex items-end justify-between">
           <div>
-            <p className="text-[24px] font-semibold leading-none text-[#18212f]">
+            <p className="text-[28px] font-semibold leading-none text-[#18212f]">
               {used}
-              <span className="ml-1 text-[11px] font-normal text-[#9099a6]">
+              <span className="ml-1 text-[14px] font-normal text-[#9099a6]">
                 / {limit}
               </span>
             </p>
 
-            <p className="mt-1 text-[8px] text-[#9099a6]">
+            <p className="mt-1 text-[11px] text-[#9099a6]">
               requests used this period
             </p>
           </div>
 
           <div className="text-right">
-            <p className="text-[11px] font-semibold text-[#178848]">
+            <p className="text-[14px] font-semibold text-[#178848]">
               {remaining}
             </p>
 
-            <p className="text-[7px] text-[#9099a6]">
+            <p className="text-[10px] text-[#9099a6]">
               remaining
             </p>
           </div>
@@ -74,11 +74,11 @@ export function UsageOverview({
           </div>
 
           <div className="mt-1.5 flex justify-between">
-            <span className="text-[7px] text-[#9099a6]">
+            <span className="text-[10px] text-[#9099a6]">
               {percentage.toFixed(1)}% used
             </span>
 
-            <span className="text-[7px] text-[#9099a6]">
+            <span className="text-[10px] text-[#9099a6]">
               {limit} total runs
             </span>
           </div>
@@ -86,11 +86,11 @@ export function UsageOverview({
 
         {/* Period */}
         <div className="mt-4 flex items-center justify-between border-t border-[#edf0f3] pt-3">
-          <span className="text-[8px] text-[#9099a6]">
+          <span className="text-[11px] text-[#9099a6]">
             Current period
           </span>
 
-          <span className="text-[8px] font-medium text-[#4b5563]">
+          <span className="text-[11px] font-medium text-[#4b5563]">
             Started {formatDate(periodStart)}
           </span>
         </div>

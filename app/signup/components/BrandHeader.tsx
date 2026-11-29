@@ -15,20 +15,20 @@ export function BrandHeader({
       </div>
 
       <div className="mt-4 flex items-center justify-center gap-1.5">
-        <h1 className="text-[20px] font-bold tracking-[-0.04em] text-[#172033]">
+        <h1 className="text-[24px] font-bold tracking-[-0.04em] text-[#172033]">
           CompSmooth
         </h1>
 
-        <span className="rounded-[2px] border border-[#f0b45d] px-1 py-[2px] text-[8px] font-bold leading-none text-[#c96a00]">
+        <span className="rounded-[2px] border border-[#f0b45d] px-1 py-[2px] text-[11px] font-bold leading-none text-[#c96a00]">
           PRO
         </span>
       </div>
 
-      <h2 className="mt-1.5 text-[17px] font-semibold text-[#172033]">
+      <h2 className="mt-1.5 text-[21px] font-semibold text-[#172033]">
         {title}
       </h2>
 
-      <p className="mt-1 text-[12px] text-[#65738b]">
+      <p className="mt-1 text-[15px] text-[#65738b]">
         {description}
       </p>
     </div>

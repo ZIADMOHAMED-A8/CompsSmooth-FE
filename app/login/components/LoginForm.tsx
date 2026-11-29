@@ -48,12 +48,12 @@ export function LoginForm() {
         <div className="mb-1.5 flex items-center justify-between">
           <label
             htmlFor="email"
-            className="text-[10px] font-bold tracking-[0.08em] text-[#52627d]"
+            className="text-[13px] font-bold tracking-[0.08em] text-[#52627d]"
           >
             INSTITUTIONAL EMAIL
           </label>
 
-          <span className="text-[10px] text-[#687994]">
+          <span className="text-[13px] text-[#687994]">
             SSO / SAML Enabled
           </span>
         </div>
@@ -76,7 +76,7 @@ export function LoginForm() {
               h-[46px] w-full rounded-[6px]
               border bg-white
               pl-12 pr-3
-              text-[13px] text-[#172033]
+              text-[16px] text-[#172033]
               outline-none
               transition
               placeholder:text-[#333d50]
@@ -91,7 +91,7 @@ export function LoginForm() {
         </div>
 
         {errors.email && (
-          <p className="mt-1.5 text-[10px] text-red-500">
+          <p className="mt-1.5 text-[13px] text-red-500">
             {errors.email.message}
           </p>
         )}
@@ -101,7 +101,7 @@ export function LoginForm() {
       <div className="mt-4">
         <label
           htmlFor="password"
-          className="mb-1.5 block text-[10px] font-bold tracking-[0.08em] text-[#52627d]"
+          className="mb-1.5 block text-[13px] font-bold tracking-[0.08em] text-[#52627d]"
         >
           TERMINAL PASSKEY
         </label>
@@ -124,7 +124,7 @@ export function LoginForm() {
               h-[46px] w-full rounded-[6px]
               border bg-white
               pl-12 pr-11
-              text-[13px] text-[#172033]
+              text-[16px] text-[#172033]
               outline-none
               transition
               placeholder:text-[#172033]
@@ -155,7 +155,7 @@ export function LoginForm() {
         </div>
 
         {errors.password && (
-          <p className="mt-1.5 text-[10px] text-red-500">
+          <p className="mt-1.5 text-[13px] text-red-500">
             {errors.password.message}
           </p>
         )}
@@ -163,7 +163,7 @@ export function LoginForm() {
 
       {/* REMEMBER + FORGOT PASSWORD */}
       <div className="mt-4 flex items-center justify-between">
-        <label className="flex cursor-pointer items-center gap-1.5 text-[11px] text-[#61718b]">
+        <label className="flex cursor-pointer items-center gap-1.5 text-[14px] text-[#61718b]">
           <input
             type="checkbox"
             checked={remember}
@@ -177,7 +177,7 @@ export function LoginForm() {
 
         <Link
           href="/reset-password"
-          className="text-[11px] font-medium text-[#c96a00] hover:underline"
+          className="text-[14px] font-medium text-[#c96a00] hover:underline"
         >
           Forgot password?
         </Link>
@@ -185,7 +185,7 @@ export function LoginForm() {
 
       {/* SERVER ERROR */}
       {login.isError && (
-        <p className="mt-3 text-[11px] text-red-500">
+        <p className="mt-3 text-[14px] text-red-500">
           {login.error.message}
         </p>
       )}
@@ -199,7 +199,7 @@ export function LoginForm() {
           items-center justify-center gap-1.5
           rounded-[6px]
           bg-[#c96a00]
-          text-[13px] font-semibold text-white
+          text-[16px] font-semibold text-white
           transition
           hover:bg-[#b75f00]
           active:scale-[0.995]

@@ -6,9 +6,6 @@ export interface RunCompsResponse {
 export interface RunCompsRequest {
   address: string;
   repairs?: number;
-  buying_costs?: number;
-  holding_costs?: number;
-  selling_costs?: number;
   desired_profit?: number;
 }
 

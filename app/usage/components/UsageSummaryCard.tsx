@@ -23,7 +23,7 @@ export function UsageSummaryCard({
     <div className="min-h-[118px] rounded-[3px] border border-[#dce2e8] bg-white px-3 py-2.5">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <p className="text-[8px] font-medium text-[#687382]">
+        <p className="text-[11px] font-medium text-[#687382]">
           {title}
         </p>
 
@@ -36,11 +36,11 @@ export function UsageSummaryCard({
 
       {/* Main Value */}
       <div className="mt-2 flex items-end gap-1.5">
-        <p className="text-[16px] font-semibold leading-none text-[#18212f]">
+        <p className="text-[20px] font-semibold leading-none text-[#18212f]">
           {value}
         </p>
 
-        <span className="mb-[1px] text-[7px] text-[#8b95a2]">
+        <span className="mb-[1px] text-[10px] text-[#8b95a2]">
           {subtitle}
         </span>
       </div>
@@ -58,11 +58,11 @@ export function UsageSummaryCard({
           </div>
 
           <div className="mt-1 flex justify-between">
-            <span className="text-[7px] text-[#9099a6]">
+            <span className="text-[10px] text-[#9099a6]">
               Usage
             </span>
 
-            <span className="text-[7px] font-medium text-[#4d9ed1]">
+            <span className="text-[10px] font-medium text-[#4d9ed1]">
               {progress.toFixed(1)}%
             </span>
           </div>
@@ -71,14 +71,14 @@ export function UsageSummaryCard({
 
       {/* Badge */}
       {badge && (
-        <span className="mt-2 inline-flex rounded-[3px] bg-[#eef8f2] px-1.5 py-0.5 text-[7px] font-medium text-[#178848]">
+        <span className="mt-2 inline-flex rounded-[3px] bg-[#eef8f2] px-1.5 py-0.5 text-[10px] font-medium text-[#178848]">
           ↗ {badge}
         </span>
       )}
 
       {/* Footer */}
       {footer && (
-        <p className="mt-2 text-[7px] text-[#9099a6]">
+        <p className="mt-2 text-[10px] text-[#9099a6]">
           {footer}
         </p>
       )}

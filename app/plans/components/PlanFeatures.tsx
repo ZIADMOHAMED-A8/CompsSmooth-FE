@@ -16,7 +16,7 @@ export function PlanFeatures({
     <div className="mt-4 rounded-[5px] border border-[#dce2ea] bg-[#fafbfc] px-3 py-2.5">
       <ul className="space-y-2">
         {/* DB-controlled feature */}
-        <li className="flex items-start gap-2 text-[9px] leading-[1.35] text-[#30405a]">
+        <li className="flex items-start gap-2 text-[12px] leading-[1.35] text-[#30405a]">
           <Check
             size={11}
             strokeWidth={2}
@@ -33,7 +33,7 @@ export function PlanFeatures({
         {presentation?.features.map((feature) => (
           <li
             key={feature}
-            className="flex items-start gap-2 text-[9px] leading-[1.35] text-[#30405a]"
+            className="flex items-start gap-2 text-[12px] leading-[1.35] text-[#30405a]"
           >
             <Check
               size={11}

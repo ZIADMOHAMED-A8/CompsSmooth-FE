@@ -87,7 +87,7 @@ export function ProfilePage() {
   if (isError || !user) {
     return (
       <div className="rounded-[4px] border border-[#e2e6ea] bg-white px-4 py-8 text-center">
-        <p className="text-[10px] text-red-500">
+        <p className="text-[13px] text-red-500">
           {error instanceof Error
             ? error.message
             : "Failed to load profile."}
@@ -101,16 +101,16 @@ export function ProfilePage() {
       <section className="rounded-[4px] border border-[#dce2e8] bg-white">
         <div className="border-b border-[#e6e9ed] px-4 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#e0e6ed] bg-[#f4f7f9] text-[20px] font-semibold text-[#c96a00]">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#e0e6ed] bg-[#f4f7f9] text-[24px] font-semibold text-[#c96a00]">
               {initials}
             </div>
 
             <div className="min-w-0">
-              <h2 className="truncate text-[15px] font-semibold text-[#18212f]">
+              <h2 className="truncate text-[18px] font-semibold text-[#18212f]">
                 {user.name}
               </h2>
 
-              <p className="mt-1 truncate text-[9px] text-[#9099a6]">
+              <p className="mt-1 truncate text-[12px] text-[#9099a6]">
                 {user.email}
               </p>
             </div>
@@ -144,25 +144,25 @@ export function ProfilePage() {
       <section className="rounded-[4px] border border-[#dce2e8] bg-white">
         <div className="flex items-center justify-between border-b border-[#e6e9ed] px-4 py-3">
           <div>
-            <p className="text-[8px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
               Account Settings
             </p>
 
-            <h2 className="mt-1 text-[12px] font-semibold text-[#263241]">
+            <h2 className="mt-1 text-[15px] font-semibold text-[#263241]">
               Account Settings
             </h2>
           </div>
 
-          <span className="rounded-full bg-[#f3f6f8] px-2 py-1 text-[7px] font-medium uppercase text-[#687382]">
+          <span className="rounded-full bg-[#f3f6f8] px-2 py-1 text-[10px] font-medium uppercase text-[#687382]">
             {user.role}
           </span>
         </div>
 
         <nav aria-label="Account settings sections" className="grid grid-cols-2 border-b border-[#e6e9ed] px-3 sm:flex sm:px-4">
-          <button type="button" aria-pressed={activeTab === "profile"} id="profile-tab" onClick={() => setActiveTab("profile")} className={`border-b-2 px-3 py-3 text-[11px] font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c96a00] ${activeTab === "profile" ? "border-[#c96a00] text-[#c96a00]" : "border-transparent text-[#697b98] hover:text-[#263241]"}`}>
+          <button type="button" aria-pressed={activeTab === "profile"} id="profile-tab" onClick={() => setActiveTab("profile")} className={`border-b-2 px-3 py-3 text-[14px] font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c96a00] ${activeTab === "profile" ? "border-[#c96a00] text-[#c96a00]" : "border-transparent text-[#697b98] hover:text-[#263241]"}`}>
             Profile information
           </button>
-          <button type="button" aria-pressed={activeTab === "password"} id="password-tab" onClick={() => setActiveTab("password")} className={`inline-flex items-center justify-center gap-1.5 border-b-2 px-3 py-3 text-[11px] font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c96a00] ${activeTab === "password" ? "border-[#c96a00] text-[#c96a00]" : "border-transparent text-[#697b98] hover:text-[#263241]"}`}>
+          <button type="button" aria-pressed={activeTab === "password"} id="password-tab" onClick={() => setActiveTab("password")} className={`inline-flex items-center justify-center gap-1.5 border-b-2 px-3 py-3 text-[14px] font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c96a00] ${activeTab === "password" ? "border-[#c96a00] text-[#c96a00]" : "border-transparent text-[#697b98] hover:text-[#263241]"}`}>
             <KeyRound size={13} /> Change password
           </button>
         </nav>
@@ -198,19 +198,19 @@ export function ProfilePage() {
           </div>
 
           {errors.root?.message && (
-            <p className="mt-3 text-[10px] text-red-500">
+            <p className="mt-3 text-[13px] text-red-500">
               {errors.root.message}
             </p>
           )}
 
           {updateProfile.isError && (
-            <p className="mt-3 rounded-[4px] border border-red-200 bg-red-50 px-3 py-2 text-[10px] text-red-600">
+            <p className="mt-3 rounded-[4px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-600">
               {updateProfile.error.message}
             </p>
           )}
 
           {successMessage && !updateProfile.isError && (
-            <p className="mt-3 rounded-[4px] border border-[#cfe9d8] bg-[#f0fbf4] px-3 py-2 text-[10px] text-[#178848]">
+            <p className="mt-3 rounded-[4px] border border-[#cfe9d8] bg-[#f0fbf4] px-3 py-2 text-[13px] text-[#178848]">
               {successMessage}
             </p>
           )}
@@ -226,7 +226,7 @@ export function ProfilePage() {
                 setSuccessMessage("");
               }}
               disabled={updateProfile.isPending || !isDirty}
-              className="flex h-10 items-center justify-center gap-1.5 rounded-[6px] border border-[#d9e0ea] bg-white px-4 text-[12px] font-semibold text-[#52627d] transition hover:bg-[#f7f8fa] disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-10 items-center justify-center gap-1.5 rounded-[6px] border border-[#d9e0ea] bg-white px-4 text-[15px] font-semibold text-[#52627d] transition hover:bg-[#f7f8fa] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <RotateCcw size={15} />
               Reset
@@ -235,7 +235,7 @@ export function ProfilePage() {
             <button
               type="submit"
               disabled={updateProfile.isPending || !isDirty}
-              className="flex h-10 items-center justify-center gap-1.5 rounded-[6px] bg-[#c96a00] px-4 text-[12px] font-semibold text-white transition hover:bg-[#b75f00] active:scale-[0.995] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex h-10 items-center justify-center gap-1.5 rounded-[6px] bg-[#c96a00] px-4 text-[15px] font-semibold text-white transition hover:bg-[#b75f00] active:scale-[0.995] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {updateProfile.isPending ? (
                 <>
@@ -278,11 +278,11 @@ function ProfileFact({
       </div>
 
       <div className="min-w-0">
-        <p className="text-[7px] font-semibold uppercase tracking-[0.08em] text-[#9099a6]">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#9099a6]">
           {label}
         </p>
 
-        <p className="mt-0.5 truncate text-[10px] font-medium text-[#263241]">
+        <p className="mt-0.5 truncate text-[13px] font-medium text-[#263241]">
           {value}
         </p>
       </div>
@@ -308,7 +308,7 @@ function ProfileInput({
     <div>
       <label
         htmlFor={id}
-        className="mb-1.5 block text-[10px] font-bold tracking-[0.08em] text-[#52627d]"
+        className="mb-1.5 block text-[13px] font-bold tracking-[0.08em] text-[#52627d]"
       >
         {label}
       </label>
@@ -322,7 +322,7 @@ function ProfileInput({
 
         <input
           id={id}
-          className={`h-[42px] w-full rounded-[6px] border bg-white pl-10 pr-3 text-[13px] text-[#172033] outline-none transition placeholder:text-[#8b96a6] focus:ring-2 focus:ring-[#c87512]/10 disabled:cursor-not-allowed disabled:bg-[#f7f8fa] ${
+          className={`h-[42px] w-full rounded-[6px] border bg-white pl-10 pr-3 text-[16px] text-[#172033] outline-none transition placeholder:text-[#8b96a6] focus:ring-2 focus:ring-[#c87512]/10 disabled:cursor-not-allowed disabled:bg-[#f7f8fa] ${
             error
               ? "border-red-400 focus:border-red-400"
               : "border-[#d9e0ea] focus:border-[#c87512]"
@@ -332,7 +332,7 @@ function ProfileInput({
       </div>
 
       {error && (
-        <p className="mt-1.5 text-[10px] text-red-500">
+        <p className="mt-1.5 text-[13px] text-red-500">
           {error}
         </p>
       )}

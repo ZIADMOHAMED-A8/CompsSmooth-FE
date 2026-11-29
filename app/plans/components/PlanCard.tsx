@@ -41,7 +41,7 @@ export function PlanCard({
             whitespace-nowrap
             rounded-[3px]
             px-3 py-[3px]
-            text-[8px] font-bold
+            text-[11px] font-bold
             tracking-[0.04em]
             ${
             //   plan.plan === "PRO"
@@ -57,21 +57,21 @@ export function PlanCard({
 
       {/* Header */}
       <div>
-        <p className="text-[8px] font-medium tracking-[0.05em] text-[#c96a00]">
+        <p className="text-[11px] font-medium tracking-[0.05em] text-[#c96a00]">
           {presentation?.eyebrow}
         </p>
 
         <div className="mt-1 flex items-baseline justify-between">
-          <h2 className="text-[16px] font-bold text-[#172033]">
+          <h2 className="text-[20px] font-bold text-[#172033]">
             {plan.plan} Tier
           </h2>
 
           <div className="flex items-baseline">
-            <span className="text-[16px] font-bold text-[#111827]">
+            <span className="text-[20px] font-bold text-[#111827]">
               {isPriceAvailable && "$"}{plan.price}
             </span>
 
-            <span className="ml-0.5 text-[10px] text-[#52627d]">
+            <span className="ml-0.5 text-[13px] text-[#52627d]">
               {isPriceAvailable && "/mo"}
             </span>
           </div>
@@ -79,7 +79,7 @@ export function PlanCard({
       </div>
 
       {/* Description */}
-      <p className="mt-3 min-h-[62px] text-[10px] leading-[1.7] text-[#65738b]">
+      <p className="mt-3 min-h-[62px] text-[13px] leading-[1.7] text-[#65738b]">
         {presentation?.description}
       </p>
 

@@ -8,7 +8,7 @@ export function SecurityBadge() {
       rounded-[5px]
       border border-[#dce2ea]
       bg-[#fafbfc]
-      text-[10px]
+      text-[13px]
       tracking-[0.03em]
       text-[#61718b]
     ">
