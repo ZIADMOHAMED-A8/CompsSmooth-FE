@@ -115,7 +115,7 @@ export function SignupForm() {
       </div>
       <div className="mt-4">
         <div className="mb-1.5 flex items-center justify-between gap-2">
-          <label htmlFor="email" className="text-[13px] font-bold tracking-[0.08em] text-[#52627d]">INSTITUTIONAL EMAIL</label>
+          <label htmlFor="email" className="text-[13px] font-bold tracking-[0.08em] text-[#52627d]">Email</label>
           {flow?.verified ? <button type="button" onClick={clearFlow} className="text-[13px] font-semibold text-[#c96a00] hover:underline">Change email</button> : <span className="text-[13px] text-[#687994]">SSO / SAML Enabled</span>}
         </div>
         <div className="relative"><AtSign size={17} strokeWidth={1.8} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#697b98]" />
@@ -123,7 +123,7 @@ export function SignupForm() {
         </div>{errors.email && <p className="mt-1.5 text-[13px] text-red-500">{errors.email.message}</p>}
       </div>
       <div className="mt-4">
-        <label htmlFor="password" className="mb-1.5 block text-[13px] font-bold tracking-[0.08em] text-[#52627d]">TERMINAL PASSKEY</label>
+        <label htmlFor="password" className="mb-1.5 block text-[13px] font-bold tracking-[0.08em] text-[#52627d]">Password</label>
         <div className="relative"><LockKeyhole size={17} strokeWidth={1.8} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#697b98]" />
           <input id="password" type={showPassword ? "text" : "password"} placeholder="••••••••••••" autoComplete="new-password" disabled={isPending} {...register("password")} className={`h-[46px] w-full rounded-[6px] border bg-white pl-12 pr-11 text-[16px] text-[#172033] outline-none transition placeholder:text-[#172033] focus:ring-2 focus:ring-[#c87512]/10 ${errors.password ? "border-red-400 focus:border-red-400" : "border-[#d9e0ea] focus:border-[#c87512]"}`} />
           <button type="button" onClick={() => setShowPassword((value) => !value)} disabled={isPending} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#697b98] transition hover:text-[#172033]">{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button>

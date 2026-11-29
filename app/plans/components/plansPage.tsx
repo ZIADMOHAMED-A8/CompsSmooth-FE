@@ -37,7 +37,7 @@ export function PlansPage() {
   if (isError) {
     return (
       <main className="min-h-screen bg-[#f7f8fa]">
-        <PlansHeader />
+      <PlansHeader />
 
         <div className="mx-auto max-w-[1150px] px-5 py-10">
           <div className="rounded-[6px] border border-red-200 bg-red-50 p-4 text-center">
@@ -76,7 +76,7 @@ function PlansHeader() {
           <div className="h-2.5 w-2.5 rotate-45 border border-[#c96a00]" />
 
           <h1 className="text-[18px] font-bold text-[#172033]">
-            Institutional Appraisal Tiers
+            CompSmooth Plans
           </h1>
         </div>
       </div>

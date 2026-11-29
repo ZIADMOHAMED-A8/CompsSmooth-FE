@@ -50,12 +50,10 @@ export function LoginForm() {
             htmlFor="email"
             className="text-[13px] font-bold tracking-[0.08em] text-[#52627d]"
           >
-            INSTITUTIONAL EMAIL
+             Email
           </label>
 
-          <span className="text-[13px] text-[#687994]">
-            SSO / SAML Enabled
-          </span>
+    
         </div>
 
         <div className="relative">
@@ -103,7 +101,7 @@ export function LoginForm() {
           htmlFor="password"
           className="mb-1.5 block text-[13px] font-bold tracking-[0.08em] text-[#52627d]"
         >
-          TERMINAL PASSKEY
+          Password
         </label>
 
         <div className="relative">
@@ -163,18 +161,14 @@ export function LoginForm() {
 
       {/* REMEMBER + FORGOT PASSWORD */}
       <div className="mt-4 flex items-center justify-between">
-        <label className="flex cursor-pointer items-center gap-1.5 text-[14px] text-[#61718b]">
-          <input
-            type="checkbox"
-            checked={remember}
-            onChange={(e) => setRemember(e.target.checked)}
-            disabled={login.isPending}
-            className="h-4 w-4 accent-[#c96a00]"
-          />
+ 
 
-          Remember this device
-        </label>
-
+        <Link
+          href="/signup"
+          className="text-[14px] font-medium text-[#c96a00] hover:underline"
+        >
+          Don't have an account?
+        </Link>
         <Link
           href="/reset-password"
           className="text-[14px] font-medium text-[#c96a00] hover:underline"
