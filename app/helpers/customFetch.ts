@@ -87,6 +87,7 @@ export async function customFetch(
   await signIn("credentials", {
     accessToken: refreshedTokens.accessToken,
     refreshToken: refreshedTokens.refreshToken,
+    email: session.user?.email ?? undefined,
     redirect: false,
   });
 

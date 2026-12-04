@@ -46,9 +46,8 @@ export function SignupForm() {
   }
 
   async function finishSignup(data: SignupFormValues) {
+    // On success useSignup navigates to the dashboard; keep the form as-is so it doesn't flash back to step one.
     await signup.mutateAsync(data);
-    setFlow(null);
-    setPendingData(null);
   }
 
   async function submitSignup(data: SignupFormValues) {

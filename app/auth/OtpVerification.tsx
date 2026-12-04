@@ -18,6 +18,8 @@ export function OtpVerification({
   onChangeEmail,
   onResend,
   onVerified,
+  formClassName,
+  changeEmailLabel = "Change email",
 }: {
   email: string;
   purpose: Purpose;
@@ -26,6 +28,8 @@ export function OtpVerification({
   onChangeEmail: () => void | Promise<void>;
   onResend: () => Promise<void>;
   onVerified: () => Promise<void>;
+  formClassName?: string;
+  changeEmailLabel?: string;
 }) {
   const [digits, setDigits] = useState(["", "", "", "", "", ""]);
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -110,12 +114,12 @@ export function OtpVerification({
   }
 
   return (
-    <form onSubmit={submit} className="mt-6 w-full min-w-0 max-w-full" aria-busy={busy}>
+    <form onSubmit={submit} className={formClassName ?? "mt-6 w-full min-w-0 max-w-full"} aria-busy={busy}>
       <p className="break-words text-[15px] leading-5 text-[#65738b]">
         Enter the six-digit verification code sent to <strong className="break-all font-semibold text-[#172033]">{email}</strong>.
       </p>
       <button type="button" onClick={changeEmail} disabled={busy || changingEmail} className="mt-1 text-[14px] font-semibold text-[#c96a00] hover:underline disabled:opacity-50">
-        {changingEmail ? "Clearing verification…" : "Change email"}
+        {changingEmail ? "Clearing verification…" : changeEmailLabel}
       </button>
 
       <fieldset className="mt-5 w-full min-w-0 border-0 p-0">

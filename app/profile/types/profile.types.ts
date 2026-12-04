@@ -18,8 +18,7 @@ export interface ProfileResponse {
 }
 
 export interface UpdateProfilePayload {
-  name?: string;
-  email?: string;
+  name: string;
 }
 
 export interface ChangePasswordPayload {

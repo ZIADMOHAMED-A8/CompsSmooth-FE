@@ -9,6 +9,7 @@ import type {
 } from "../types/profile.types";
 
 const profilePath = "/api/users/profile";
+const updateProfilePath = "/profile";
 
 function getProfileUrl() {
   return `${process.env.BACK_END_URL}${profilePath}`;
@@ -49,25 +50,19 @@ export async function getProfileAction(): Promise<ProfileResponse> {
 export async function updateProfileAction(
   payload: UpdateProfilePayload
 ): Promise<ProfileResponse> {
-  const cleanPayload = {
-    ...(payload.name?.trim() ? { name: payload.name.trim() } : {}),
-    ...(payload.email?.trim()
-      ? { email: payload.email.trim().toLowerCase() }
-      : {}),
-  };
-
-  if (Object.keys(cleanPayload).length === 0) {
-    throw new Error("At least one profile field is required.");
+  const name = payload.name.trim();
+  if (!name) {
+    throw new Error("Name is required.");
   }
 
-  const response = await customFetch(getProfileUrl(), {
+  const response = await customFetch(`${process.env.BACK_END_URL}${updateProfilePath}`, {
     method: "PATCH",
     headers: {
       Authorization: await getAuthorizationHeader(),
       "Content-Type": "application/json",
     },
     credentials: "include",
-    body: JSON.stringify(cleanPayload),
+    body: JSON.stringify({ name }),
   });
 
   if (!response.ok) {

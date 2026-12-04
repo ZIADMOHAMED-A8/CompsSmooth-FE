@@ -11,6 +11,12 @@ import { UsageDashboardSkeleton } from "./UsageDashboardSkeleton";
 import { UsageOverview } from "./UsageOverview";
 import { UsageSummaryCard } from "./UsageSummaryCard";
 import { useUsage } from "../hooks/useUsage";
+import {
+  MonthComparisonCard,
+  PlanDetailsCard,
+  UpgradeBanner,
+} from "./UsageInsights";
+import { RecentComps } from "@/app/components/recent-comps/RecentComps";
 
 function calculatePercentage(
   used: number,
@@ -65,16 +71,7 @@ export function UsageDashboard() {
 
   return (
     <div className="space-y-4">
-      {/* Header */}
-      <div>
-        <h1 className="text-[20px] font-semibold text-[#18212f]">
-          Usage
-        </h1>
-
-        <p className="mt-0.5 text-[12px] text-[#9099a6]">
-          Track your monthly usage and plan limits.
-        </p>
-      </div>
+      <UpgradeBanner usage={usage} planName={plan.name} />
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
@@ -126,13 +123,27 @@ export function UsageDashboard() {
       </div>
 
       {/* Detailed Usage */}
-      <UsageOverview
-        used={usage.used}
-        limit={usage.limit}
-        remaining={usage.remaining}
-        periodStart={usage.periodStart}
-        planName={plan.name}
-      />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <UsageOverview
+            used={usage.used}
+            limit={usage.limit}
+            remaining={usage.remaining}
+            periodStart={usage.periodStart}
+            planName={plan.name}
+          />
+        </div>
+
+        <MonthComparisonCard propertiesRan={propertiesRan} />
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <PlanDetailsCard plan={plan} usage={usage} />
+
+        <div className="min-w-0 lg:col-span-2">
+          <RecentComps limit={5} />
+        </div>
+      </div>
     </div>
   );
 }

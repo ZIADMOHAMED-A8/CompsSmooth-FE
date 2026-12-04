@@ -46,6 +46,7 @@ export async function signupAction(
   await signIn("credentials", {
     accessToken: data.data.accessToken,
     refreshToken: data.data.refreshToken,
+    email: flow.email,
     redirect: false,
   });
   await clearOtpFlow();

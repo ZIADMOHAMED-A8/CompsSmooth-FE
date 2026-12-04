@@ -1,5 +1,6 @@
 "use server";
 
+import { auth } from "@/app/auth";
 import { clearOtpFlow, readOtpFlow, saveOtpFlow, type OtpPurpose } from "@/app/otpAuth";
 
 type ApiError = Error & { status?: number };
@@ -68,4 +69,29 @@ export async function resetPasswordAction(email: string, password: string) {
   const result = await post("/api/users/reset-password", { email, password, verificationToken: flow.verificationToken });
   await clearOtpFlow();
   return result;
+}
+
+/** Email of the signed-in user, read from the HttpOnly NextAuth session cookie. */
+async function getSignedInEmail() {
+  const session = await auth();
+  const email = session?.user?.email;
+  if (!session?.accessToken || !email) {
+    throw new Error("Your session has expired. Please sign in again.");
+  }
+  return email;
+}
+
+/** Sends a password-change code to the signed-in user's email. The browser never supplies the address. */
+export async function requestAccountPasswordOtpAction() {
+  const email = await getSignedInEmail();
+  const response = await requestOtpAction(email, "PASSWORD_RESET");
+  return { ...response, data: { ...response.data, email } };
+}
+
+/** Like getOtpSessionAction, but ignores a leftover flow that belongs to a different account. */
+export async function getAccountOtpSessionAction() {
+  const flow = await getOtpSessionAction("PASSWORD_RESET");
+  if (!flow) return null;
+  const session = await auth();
+  return flow.email === session?.user?.email ? flow : null;
 }

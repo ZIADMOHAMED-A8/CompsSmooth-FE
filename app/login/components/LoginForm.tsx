@@ -187,7 +187,7 @@ export function LoginForm() {
       {/* SUBMIT */}
       <button
         type="submit"
-        disabled={login.isPending}
+        disabled={login.isPending || login.isSuccess}
         className="
           mt-5 flex h-10 w-full
           items-center justify-center gap-1.5
@@ -201,7 +201,7 @@ export function LoginForm() {
           disabled:opacity-60
         "
       >
-        {login.isPending ? (
+        {login.isPending || login.isSuccess ? (
           "Signing In..."
         ) : (
           <>

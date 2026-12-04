@@ -174,9 +174,9 @@ export function RunCompsResults({
         </div>
 
         <div className="divide-y divide-[#edf0f3]">
-          {comps.comps.map((comp) => (
+          {comps.comps.map((comp, index) => (
             <CompRow
-              key={comp.property_id}
+              key={`${comp.property_id || comp.listing_id || comp.address_display || comp.formatted_address || comp.full_street_line || index}-${index}`}
               comp={comp}
             />
           ))}
@@ -256,6 +256,13 @@ function CompRow({
   const baths = comp.full_baths ?? comp.baths;
   const salePrice = comp.sale_price ?? comp.sold_price;
   const pricePerSqft = comp.price_per_sqft ?? comp.ppsf;
+  const address =
+    comp.address_display ??
+    comp.formatted_address ??
+    comp.full_street_line ??
+    comp.street ??
+    "Address unavailable";
+  const score = toNumber(comp.score);
 
   return (
     <div className="px-4 py-3">
@@ -263,7 +270,7 @@ function CompRow({
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <h5 className="truncate text-[13px] font-semibold text-[#263241]">
-              {comp.formatted_address}
+              {address}
             </h5>
 
             {comp.property_url && (
@@ -281,7 +288,7 @@ function CompRow({
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#9099a6]">
             <span>{comp.beds} beds</span>
 
-            <span>{baths} baths</span>
+            <span>{baths ?? "--"} baths</span>
 
             <span>{formatNumber(comp.sqft)} sqft</span>
 
@@ -308,14 +315,14 @@ function CompRow({
 
       <div className="mt-2 flex items-center justify-between">
         <span className="text-[11px] text-[#9099a6]">
-          {comp.status}
+          {comp.status ?? comp.mls_status ?? comp.source ?? ""}
           {comp.sale_date
             ? ` - ${new Date(comp.sale_date).toLocaleDateString()}`
             : ""}
         </span>
 
         <span className="text-[11px] font-medium text-[#6f7a87]">
-          Score {comp.score.toFixed(1)}
+          Score {score === null ? "--" : score.toFixed(1)}
         </span>
       </div>
     </div>

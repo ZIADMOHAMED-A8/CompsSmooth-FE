@@ -25,7 +25,12 @@ import {
 
 import { useProfile, useUpdateProfile } from "../hooks/useProfile";
 import { ProfileSkeleton } from "./ProfileSkeleton";
-import { ChangePasswordForm } from "./ChangePasswordForm";
+import {
+  ProfilePlanCard,
+  ProfileQuickLinks,
+  ProfileSecurityCard,
+} from "./ProfileExtras";
+import { ResetPasswordFlow } from "@/app/reset-password/reset-password-flow";
 
 export function ProfilePage() {
   const [activeTab, setActiveTab] = useState<"profile" | "password">("profile");
@@ -44,7 +49,6 @@ export function ProfilePage() {
     resolver: zodResolver(profileSchema),
     defaultValues: {
       name: "",
-      email: "",
     },
   });
 
@@ -53,7 +57,6 @@ export function ProfilePage() {
 
     reset({
       name: user.name,
-      email: user.email,
     });
   }, [reset, user]);
 
@@ -71,7 +74,7 @@ export function ProfilePage() {
   function onSubmit(values: ProfileFormValues) {
     setSuccessMessage("");
 
-    updateProfile.mutate(values, {
+    updateProfile.mutate({ name: values.name }, {
       onSuccess: (response) => {
         setSuccessMessage(
           response.message || "Profile updated successfully."
@@ -98,6 +101,7 @@ export function ProfilePage() {
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[320px_1fr]">
+      <div className="space-y-4">
       <section className="rounded-[4px] border border-[#dce2e8] bg-white">
         <div className="border-b border-[#e6e9ed] px-4 py-4">
           <div className="flex items-center gap-3">
@@ -141,6 +145,11 @@ export function ProfilePage() {
         </div>
       </section>
 
+      <ProfilePlanCard />
+      <ProfileQuickLinks />
+      </div>
+
+      <div className="min-w-0 space-y-4">
       <section className="rounded-[4px] border border-[#dce2e8] bg-white">
         <div className="flex items-center justify-between border-b border-[#e6e9ed] px-4 py-3">
           <div>
@@ -168,8 +177,8 @@ export function ProfilePage() {
         </nav>
 
         {activeTab === "password" ? (
-          <div id="password-panel" aria-labelledby="password-tab">
-            <ChangePasswordForm />
+          <div id="password-panel" aria-labelledby="password-tab" className="p-4 sm:p-5">
+            <ResetPasswordFlow embedded />
           </div>
         ) : <div id="profile-panel" aria-labelledby="profile-tab">
         <form
@@ -191,9 +200,10 @@ export function ProfilePage() {
               label="Email Address"
               type="email"
               icon={AtSign}
-              error={errors.email?.message}
-              disabled={updateProfile.isPending}
-              {...register("email")}
+              value={user.email}
+              readOnly
+              aria-readonly="true"
+              className="h-[42px] w-full cursor-default rounded-[6px] border border-[#d9e0ea] bg-[#f7f8fa] pl-10 pr-3 text-[16px] text-[#52627d] outline-none"
             />
           </div>
 
@@ -221,7 +231,6 @@ export function ProfilePage() {
               onClick={() => {
                 reset({
                   name: user.name,
-                  email: user.email,
                 });
                 setSuccessMessage("");
               }}
@@ -256,6 +265,15 @@ export function ProfilePage() {
         </form>
         </div>}
       </section>
+
+      <ProfileSecurityCard
+        email={user.email}
+        onChangePassword={() => {
+          setActiveTab("password");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+      />
+      </div>
     </div>
   );
 }

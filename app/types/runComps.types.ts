@@ -79,17 +79,18 @@ export interface CompsResult {
 }
 
 export interface ComparableProperty {
-  property_url: string;
-  property_id: string;
-  listing_id: string | null;
+  property_url?: string | null;
+  property_id?: string | null;
+  listing_id?: string | null;
 
-  status: string;
+  status?: string | null;
   mls_status?: string | null;
 
-  formatted_address: string;
+  address_display?: string;
+  formatted_address?: string;
   full_street_line?: string;
   street?: string;
-  unit: string | null;
+  unit?: string | null;
 
   city?: string;
   state?: string;
@@ -97,33 +98,35 @@ export interface ComparableProperty {
 
   beds: number;
   full_baths?: number;
-  half_baths: number | null;
-  baths: number;
+  half_baths?: number | null;
+  baths?: number;
 
   sqft: number;
-  year_built: number;
+  year_built?: number | null;
   lot_sqft?: number | null;
 
   list_price?: number | null;
-  sold_price: number | null;
+  sold_price?: number | null;
   sale_price?: number | null;
-  sale_date: string | null;
+  sale_date?: string | null;
   last_sold_date?: string | null;
 
-  estimated_value: number | null;
+  estimated_value?: number | null;
 
-  price_per_sqft: number | null;
-  ppsf: number | null;
+  price_per_sqft?: number | null;
+  ppsf?: number | null;
+  tadj_price?: number | null;
 
   latitude?: number;
   longitude?: number;
   distance_miles: number;
 
-  score: number;
+  score?: number | null;
   adjusted_price?: number;
-  implied_arv: number;
+  implied_arv?: number;
   analysis_weight?: number;
 
-  primary_photo: string | null;
+  primary_photo?: string | null;
   alt_photos?: string | null;
+  source?: string;
 }

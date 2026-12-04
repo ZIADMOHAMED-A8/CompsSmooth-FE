@@ -3,17 +3,18 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, AtSign, Eye, EyeOff, LockKeyhole } from "lucide-react";
+import { ArrowRight, AtSign, Eye, EyeOff, LockKeyhole, MailCheck } from "lucide-react";
 import { passwordSchema } from "@/schemas/passwordSchema";
 import { OtpVerification } from "@/app/auth/OtpVerification";
 import { useClearOtpSession } from "@/app/auth/hooks/useClearOtpSession";
 import { useOtpSession } from "@/app/auth/hooks/useOtpSession";
 import { useRequestOtp } from "@/app/auth/hooks/useRequestOtp";
 import { useResetPassword } from "@/app/auth/hooks/useResetPassword";
+import { useAccountOtpSession, useRequestAccountPasswordOtp } from "@/app/auth/hooks/useAccountPasswordOtp";
 
 type Step = "email" | "otp" | "password" | "complete";
 
-export function ResetPasswordFlow() {
+export function ResetPasswordFlow({ embedded = false }: { embedded?: boolean }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [step, setStep] = useState<Step>("email");
@@ -27,7 +28,11 @@ export function ResetPasswordFlow() {
   const request = useRequestOtp();
   const clearSession = useClearOtpSession();
   const resetPassword = useResetPassword();
-  const session = useOtpSession("PASSWORD_RESET");
+  // Embedded in the profile page: the email comes from the signed-in session cookie, never from an input.
+  const requestAccount = useRequestAccountPasswordOtp();
+  const publicSession = useOtpSession("PASSWORD_RESET", !embedded);
+  const accountSession = useAccountOtpSession(embedded);
+  const session = embedded ? accountSession : publicSession;
 
   useEffect(() => {
     const flow = session.data;
@@ -46,6 +51,20 @@ export function ResetPasswordFlow() {
     setEmail("");
     await session.refetch();
     router.refresh();
+  }
+
+  async function sendAccountCode() {
+    if (busy) return;
+    setBusy(true); setError("");
+    try {
+      const response = await requestAccount.mutateAsync();
+      setEmail(response.data.email);
+      setExpiresAt(response.data.expiresAt);
+      setResendAt(response.data.resendAt);
+      setStep("otp");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Unable to send a verification code.");
+    } finally { setBusy(false); }
   }
 
   async function sendCode(event: FormEvent) {
@@ -80,7 +99,7 @@ export function ResetPasswordFlow() {
     } finally { setBusy(false); }
   }
 
-  if (session.isPending && step === "email") return <p className="mt-6 text-center text-[15px] text-[#65738b]">Checking verification status…</p>;
+  if (session.isLoading && step === "email") return <p className="mt-6 text-center text-[15px] text-[#65738b]">Checking verification status…</p>;
 
   if (step === "otp") return <OtpVerification
     email={email}
@@ -88,18 +107,22 @@ export function ResetPasswordFlow() {
     expiresAt={expiresAt}
     resendAt={resendAt}
     onChangeEmail={clearFlow}
+    changeEmailLabel={embedded ? "Cancel" : undefined}
     onResend={async () => {
-      const response = await request.mutateAsync({ email, purpose: "PASSWORD_RESET" });
+      const response = embedded
+        ? await requestAccount.mutateAsync()
+        : await request.mutateAsync({ email, purpose: "PASSWORD_RESET" });
       setExpiresAt(response.data.expiresAt);
       setResendAt(response.data.resendAt);
     }}
+    formClassName={embedded ? "w-full min-w-0 max-w-full" : undefined}
     onVerified={async () => {
       const result = await session.refetch();
       if (result.data?.verified) setStep("password");
     }}
   />;
 
-  if (step === "password") return <form onSubmit={finishReset} className="mt-6">
+  if (step === "password") return <form onSubmit={finishReset} className={embedded ? "w-full" : "mt-6"}>
     <p className="text-[15px] text-[#65738b]">Choose a new passkey for <strong className="font-semibold text-[#172033]">{email}</strong>.</p>
     <div className="mt-4">
       <label htmlFor="new-password" className="mb-1.5 block text-[13px] font-bold tracking-[0.08em] text-[#52627d]">NEW PASSKEY</label>
@@ -116,15 +139,27 @@ export function ResetPasswordFlow() {
     <button type="submit" disabled={busy} className="mt-5 flex h-10 w-full items-center justify-center gap-1.5 rounded-[6px] bg-[#c96a00] text-[16px] font-semibold text-white transition hover:bg-[#b75f00] disabled:cursor-not-allowed disabled:opacity-60">{busy ? "Updating passkey…" : <>Reset password <ArrowRight size={17} /></>}</button>
   </form>;
 
-  if (step === "complete") return <div className="mt-6 text-center" role="status"><p className="text-[16px] font-semibold text-[#172033]">Your passkey has been updated.</p><Link href="/login" className="mt-4 inline-flex h-10 items-center justify-center rounded-[6px] bg-[#c96a00] px-5 text-[16px] font-semibold text-white hover:bg-[#b75f00]">Return to sign in</Link></div>;
+  if (step === "complete") return <div className={`${embedded ? "" : "mt-6"} text-center`} role="status"><p className="text-[16px] font-semibold text-[#172033]">Your password has been updated.</p>{!embedded && <Link href="/login" className="mt-4 inline-flex h-10 items-center justify-center rounded-[6px] bg-[#c96a00] px-5 text-[16px] font-semibold text-white hover:bg-[#b75f00]">Return to sign in</Link>}</div>;
 
-  return <form onSubmit={sendCode} className="mt-6">
+  if (embedded) return <div className="w-full">
+    <div className="flex items-start gap-3 rounded-[6px] border border-[#e5eaf0] bg-[#f8fafc] px-4 py-3.5">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-[#fff4e8] text-[#c96a00]"><MailCheck size={17} /></span>
+      <div>
+        <p className="text-[14px] font-semibold text-[#172033]">Verify it&apos;s you</p>
+        <p className="mt-0.5 text-[13px] leading-5 text-[#65738b]">We&apos;ll send a six-digit code to the email on your account. Enter it to choose a new password.</p>
+      </div>
+    </div>
+    {(error || requestAccount.error) && <p role="alert" className="mt-3 text-[14px] text-red-500">{error || requestAccount.error?.message}</p>}
+    <button type="button" onClick={sendAccountCode} disabled={busy} className="mt-4 flex h-10 w-full items-center justify-center gap-1.5 rounded-[6px] bg-[#c96a00] px-5 text-[15px] font-semibold text-white transition hover:bg-[#b75f00] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">{busy ? "Sending code…" : <>Send OTP <ArrowRight size={16} /></>}</button>
+  </div>;
+
+  return <form onSubmit={sendCode} className={embedded ? "w-full" : "mt-6"}>
     <p className="text-[15px] text-[#65738b]">Enter your account email and we’ll send you a password reset code.</p>
     <div className="mt-4"><label htmlFor="reset-email" className="mb-1.5 block text-[13px] font-bold tracking-[0.08em] text-[#52627d]">INSTITUTIONAL EMAIL</label>
       <div className="relative"><AtSign size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#697b98]" /><input id="reset-email" type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} disabled={busy} placeholder="name@work-email.com" className="h-[46px] w-full rounded-[6px] border border-[#d9e0ea] bg-white pl-12 pr-3 text-[16px] text-[#172033] outline-none transition placeholder:text-[#333d50] focus:border-[#c96a00] focus:ring-2 focus:ring-[#c87512]/10" /></div>
     </div>
     {(error || request.error) && <p role="alert" className="mt-3 text-[14px] text-red-500">{error || request.error?.message}</p>}
     <button type="submit" disabled={busy || !email.trim()} className="mt-5 flex h-10 w-full items-center justify-center gap-1.5 rounded-[6px] bg-[#c96a00] text-[16px] font-semibold text-white transition hover:bg-[#b75f00] disabled:cursor-not-allowed disabled:opacity-60">{busy ? "Sending code…" : <>Send reset code <ArrowRight size={17} /></>}</button>
-    <Link href="/login" className="mt-4 block text-center text-[14px] font-semibold text-[#c96a00] hover:underline">Back to sign in</Link>
+    {!embedded && <Link href="/login" className="mt-4 block text-center text-[14px] font-semibold text-[#c96a00] hover:underline">Back to sign in</Link>}
   </form>;
 }
