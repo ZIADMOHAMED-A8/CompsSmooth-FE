@@ -1,4 +1,5 @@
 "use server";
+import { toActionResult, ActionError } from "@/app/helpers/actionResult";
 
 import { auth } from "@/app/auth";
 import { customFetch } from "@/app/helpers/customFetch";
@@ -19,7 +20,7 @@ async function getAuthorizationHeader() {
   const session = await auth();
 
   if (!session?.accessToken) {
-    throw new Error("Authentication token is required");
+    throw new ActionError("Authentication token is required");
   }
 
   return `Bearer ${session.accessToken}`;
@@ -31,7 +32,7 @@ async function getErrorMessage(response: Response) {
   return data?.message || "Something went wrong. Please try again.";
 }
 
-export async function getProfileAction(): Promise<ProfileResponse> {
+async function getProfileActionImpl(): Promise<ProfileResponse> {
   const response = await customFetch(getProfileUrl(), {
     method: "GET",
     headers: {
@@ -41,18 +42,18 @@ export async function getProfileAction(): Promise<ProfileResponse> {
   });
 
   if (!response.ok) {
-    throw new Error(await getErrorMessage(response));
+    throw new ActionError(await getErrorMessage(response));
   }
 
   return response.json();
 }
 
-export async function updateProfileAction(
+async function updateProfileActionImpl(
   payload: UpdateProfilePayload
 ): Promise<ProfileResponse> {
   const name = payload.name.trim();
   if (!name) {
-    throw new Error("Name is required.");
+    throw new ActionError("Name is required.");
   }
 
   const response = await customFetch(`${process.env.BACK_END_URL}${updateProfilePath}`, {
@@ -66,8 +67,16 @@ export async function updateProfileAction(
   });
 
   if (!response.ok) {
-    throw new Error(await getErrorMessage(response));
+    throw new ActionError(await getErrorMessage(response));
   }
 
   return response.json();
+}
+
+export async function getProfileAction(...args: Parameters<typeof getProfileActionImpl>) {
+  return toActionResult(() => getProfileActionImpl(...args));
+}
+
+export async function updateProfileAction(...args: Parameters<typeof updateProfileActionImpl>) {
+  return toActionResult(() => updateProfileActionImpl(...args));
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { unwrapAction } from "@/app/helpers/actionResult";
+
 import {
   useMutation,
   useQuery,
@@ -10,13 +12,14 @@ import {
   getProfileAction,
   updateProfileAction,
 } from "../actions/profileActions";
+import type { UpdateProfilePayload } from "../types/profile.types";
 
 const profileQueryKey = ["profile"];
 
 export function useProfile() {
   return useQuery({
     queryKey: profileQueryKey,
-    queryFn: getProfileAction,
+    queryFn: () => unwrapAction(getProfileAction)(),
   });
 }
 
@@ -24,7 +27,7 @@ export function useUpdateProfile() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: updateProfileAction,
+    mutationFn: (payload: UpdateProfilePayload) => unwrapAction(updateProfileAction)(payload),
     onSuccess: (data) => {
       queryClient.setQueryData(profileQueryKey, data);
       queryClient.invalidateQueries({ queryKey: profileQueryKey });

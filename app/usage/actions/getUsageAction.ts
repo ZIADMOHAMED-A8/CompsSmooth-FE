@@ -1,10 +1,11 @@
 "use server";
+import { toActionResult, ActionError } from "@/app/helpers/actionResult";
 
 import { auth } from "@/app/auth";
 import { UsageResponse } from "../types/usage.types";
 import { customFetch } from "@/app/helpers/customFetch";
 
-export async function getUsageAction(): Promise<UsageResponse> {
+async function getUsageActionImpl(): Promise<UsageResponse> {
     const session = await auth()
     const token = `Bearer ${session?.accessToken}`
     const apiUrl = `${process.env.BACK_END_URL}/api/users/plan`;
@@ -23,10 +24,14 @@ export async function getUsageAction(): Promise<UsageResponse> {
     const data = await response.json();
 
     if (!response.ok) {
-        throw new Error(
+        throw new ActionError(
             data?.message || "Failed to fetch usage data."
         );
     }
 
     return data;
+}
+
+export async function getUsageAction(...args: Parameters<typeof getUsageActionImpl>) {
+  return toActionResult(() => getUsageActionImpl(...args));
 }

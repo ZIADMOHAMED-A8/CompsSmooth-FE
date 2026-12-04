@@ -1,4 +1,5 @@
 "use server"
+import { toActionResult, ActionError } from "@/app/helpers/actionResult";
 import { signIn } from "@/app/auth";
 import { LoginFormValues } from "@/schemas/loginSchema"
 import { customFetch } from "@/app/helpers/customFetch";
@@ -13,7 +14,7 @@ export interface LoginResponse {
 }
 const apiUrl=`${process.env.BACK_END_URL}/api/users/login`
 console.log(apiUrl)
-export async function loginAction(
+async function loginActionImpl(
   payload: LoginFormValues
 ): Promise<LoginResponse> {
   const response = await customFetch(
@@ -31,7 +32,7 @@ export async function loginAction(
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data?.message || "Invalid email or password.");
+    throw new ActionError(data?.message || "Invalid email or password.");
   }
    
            await signIn("credentials", {
@@ -43,4 +44,8 @@ export async function loginAction(
         })
        
   return data;
+}
+
+export async function loginAction(...args: Parameters<typeof loginActionImpl>) {
+  return toActionResult(() => loginActionImpl(...args));
 }

@@ -1,4 +1,5 @@
 "use server";
+import { toActionResult, ActionError } from "@/app/helpers/actionResult";
 
 import { auth } from "../auth";
 import type {
@@ -7,7 +8,7 @@ import type {
 } from "../types/runComps.types";
 import { customFetch } from "../helpers/customFetch";
 
-export async function runCompsAction(
+async function runCompsActionImpl(
   payload: RunCompsRequest
 ): Promise<RunCompsResponse> {
   const apiUrl = `${process.env.BACK_END_URL}/api/property`;
@@ -26,10 +27,14 @@ export async function runCompsAction(
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(
+    throw new ActionError(
       data?.message || "Failed to run comps."
     );
   }
 
   return data.data;
+}
+
+export async function runCompsAction(...args: Parameters<typeof runCompsActionImpl>) {
+  return toActionResult(() => runCompsActionImpl(...args));
 }
