@@ -12,7 +12,7 @@ export function PlanCard({
   plan,
 }: PlanCardProps) {
   const presentation = planPresentation[plan.plan];
-  const isPriceAvailable=!isNaN(plan.price)
+  const isPriceAvailable = !isNaN(Number(plan.price));
 
 
 
