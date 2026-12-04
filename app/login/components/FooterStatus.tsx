@@ -7,7 +7,7 @@ export function FooterStatus() {
           type="button"
           className="font-semibold text-[#c96a00] hover:underline"
         >
-          Sign up ↗
+          Sign up
         </button>
       </p>
 

@@ -37,7 +37,9 @@ export async function loginAction(
            await signIn("credentials", {
         accessToken: data.data.accessToken ,
         refreshToken: data.data.refreshToken ,
-        redirectTo:'/'
+        email: data.data.user?.email ?? payload.email,
+        // No server redirect: it throws NEXT_REDIRECT, which the client mutation reports as an error.
+        redirect: false,
         })
        
   return data;

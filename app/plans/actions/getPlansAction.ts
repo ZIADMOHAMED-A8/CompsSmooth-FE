@@ -27,5 +27,5 @@ export async function getPlansAction(): Promise<Plan[]> {
     );
   }
 
-  return data;
+  return data.data.plans;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Building2, MapPin } from "lucide-react";
 
 import { useRecentComps } from "../../hooks/useRecentComps";
 
@@ -13,7 +14,7 @@ interface RecentCompsProps {
 }
 
 export function RecentComps({
-  limit = 20,
+  limit = 10,
 }: RecentCompsProps) {
   const [page, setPage] = useState(1);
 
@@ -132,14 +133,56 @@ function RecentCompRow({
       ? property.mao
       : null;
 
+  const sqft =
+    typeof property.sqft === "number"
+      ? property.sqft
+      : null;
+
+  const location = [property.city, property.state]
+    .filter((part): part is string => typeof part === "string" && part.length > 0)
+    .join(", ");
+
+  const createdAt =
+    typeof property.createdAt === "string"
+      ? new Date(property.createdAt)
+      : null;
+
+  const analyzedOn =
+    createdAt && !Number.isNaN(createdAt.getTime())
+      ? new Intl.DateTimeFormat("en-US", {
+          month: "short",
+          day: "numeric",
+        }).format(createdAt)
+      : null;
+
   return (
     <div className="px-4 py-3 transition-colors hover:bg-[#fafbfc]">
       <div className="flex items-center justify-between gap-6">
+        <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-[#f4f6f8] text-[#8a94a1] sm:flex">
+          <Building2 size={15} />
+        </span>
+
         {/* Property Info */}
         <div className="min-w-0 flex-1">
           <p className="truncate text-[13px] font-semibold text-[#263241]">
             {address}
           </p>
+
+          {(location || analyzedOn) && (
+            <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-[#9099a6]">
+              {location && (
+                <>
+                  <MapPin size={10} className="shrink-0" />
+                  {location}
+                </>
+              )}
+              {analyzedOn && (
+                <>
+                  <span className={location ? "ml-2" : ""}>Analyzed {analyzedOn}</span>
+                </>
+              )}
+            </p>
+          )}
 
           <div className="mt-1.5 flex items-center gap-3">
             <PropertyMeta
@@ -153,6 +196,17 @@ function RecentCompRow({
               label="Baths"
               value={baths !== null ? String(baths) : "—"}
             />
+
+            {sqft !== null && (
+              <>
+                <div className="h-2.5 w-px bg-[#e1e5e9]" />
+
+                <PropertyMeta
+                  label="Sq Ft"
+                  value={new Intl.NumberFormat("en-US").format(sqft)}
+                />
+              </>
+            )}
           </div>
         </div>
 

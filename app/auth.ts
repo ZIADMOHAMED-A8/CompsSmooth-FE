@@ -8,7 +8,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       name: "TokensPassThrough",
       credentials: {
         accessToken: { type: "text" },
-        refreshToken: { type: "text" }
+        refreshToken: { type: "text" },
+        email: { type: "email" }
       },
       async authorize(credentials) {
         console.log('run')
@@ -18,8 +19,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         // Pass what your Server Action gave it right to the callbacks
         return {
           id: "authenticated-user", 
-          accessToken: credentials.accessToken,
-          refreshToken: credentials.refreshToken,
+          accessToken: String(credentials.accessToken),
+          refreshToken: typeof credentials.refreshToken === "string" ? credentials.refreshToken : "",
+          // Kept in the encrypted, HttpOnly session cookie; removed when the cookie is cleared on sign-out.
+          email:
+            typeof credentials.email === "string" && credentials.email
+              ? credentials.email.trim().toLowerCase()
+              : null,
         }
       }
     })
@@ -30,6 +36,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (user) {
         token.accessToken = user.accessToken
         token.refreshToken = user.refreshToken
+        token.email = user.email ?? null
       }
       return token
     },

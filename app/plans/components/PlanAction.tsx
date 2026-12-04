@@ -88,7 +88,7 @@ if (plan.plan === "ENTERPRISE") {
         "This is your current plan." :
         checkout.isPending
           ? "Creating Checkout..."
-          : "Upgrade • Instant Checkout"
+          : "Upgrade with instant checkout"
       }
       { }
     </button>

@@ -1,7 +1,14 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, Search } from "lucide-react";
+import {
+    ArrowRight,
+    Calculator,
+    Home,
+    Search,
+    ShieldCheck,
+    TrendingUp,
+} from "lucide-react";
 import {
     useForm,
     type UseFormRegister,
@@ -145,8 +152,62 @@ export function RunCompsForm() {
                         {runComps.error.message}
                     </p>
                 )}
+
+                {runComps.isIdle && <RunCompsPreview />}
             </form>
         </section>
+    );
+}
+
+const previewItems = [
+    {
+        icon: TrendingUp,
+        title: "ARV range",
+        text: "Low, median and high after-repair value.",
+    },
+    {
+        icon: Home,
+        title: "Weighted comps",
+        text: "Nearby sales scored by distance, size and age.",
+    },
+    {
+        icon: ShieldCheck,
+        title: "Confidence score",
+        text: "How much the result can be trusted.",
+    },
+    {
+        icon: Calculator,
+        title: "Max offer (MAO)",
+        text: "Your ceiling after repairs and profit.",
+    },
+];
+
+function RunCompsPreview() {
+    return (
+        <div className="rounded-[4px] border border-dashed border-[#dce2e8] bg-[#fafbfc] p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9099a6]">
+                What you&apos;ll get
+            </p>
+
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {previewItems.map(({ icon: Icon, title, text }) => (
+                    <div key={title} className="flex gap-2.5">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] bg-white text-[#c96a00] ring-1 ring-[#e6e9ed]">
+                            <Icon size={13} />
+                        </span>
+
+                        <div>
+                            <p className="text-[12px] font-semibold text-[#263241]">
+                                {title}
+                            </p>
+                            <p className="mt-0.5 text-[11px] leading-[1.45] text-[#8a94a1]">
+                                {text}
+                            </p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
     );
 }
 

@@ -22,9 +22,7 @@ export function SecurityBadge() {
 
       <span>256-bit encrypted authentication</span>
 
-      <span className="text-[#b5becb]">•</span>
-
-      <span>JWT session tokens</span>
+      <span className="ml-3">JWT session tokens</span>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { LucideIcon } from "lucide-react";
+import { type LucideIcon } from "lucide-react";
 
 interface UsageSummaryCardProps {
   title: string;
@@ -72,7 +72,7 @@ export function UsageSummaryCard({
       {/* Badge */}
       {badge && (
         <span className="mt-2 inline-flex rounded-[3px] bg-[#eef8f2] px-1.5 py-0.5 text-[10px] font-medium text-[#178848]">
-          ↗ {badge}
+          {badge}
         </span>
       )}
 

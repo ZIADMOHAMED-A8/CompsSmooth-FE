@@ -17,7 +17,7 @@ export function UsageOverview({
     limit > 0 ? Math.min((used / limit) * 100, 100) : 0;
 
   return (
-    <section className="rounded-[4px] border border-[#dce2e8] bg-white">
+    <section className="h-full rounded-[4px] border border-[#dce2e8] bg-white">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#e6e9ed] px-4 py-3">
         <div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { signOut } from "next-auth/react";
+import { signOutUser } from "@/app/auth/signOutUser";
 import { usePathname } from "next/navigation";
 import {
   ChartNoAxesCombined,
@@ -55,10 +55,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             lg:flex
           "
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg  text-[18px] font-bold text-[#c96a00]">
-            C
-          </span>
-
           <span
             className="
               whitespace-nowrap text-[17px] font-semibold
@@ -172,7 +168,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <button
             type="button"
             title="Log out"
-            onClick={() => signOut({ redirectTo: "/login" })}
+            onClick={() => void signOutUser()}
             className="
               flex h-[58px] w-[58px] flex-col
               items-center justify-center gap-1
