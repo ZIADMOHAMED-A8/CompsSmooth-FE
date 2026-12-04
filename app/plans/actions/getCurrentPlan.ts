@@ -6,7 +6,13 @@ import { customFetch } from "@/app/helpers/customFetch";
 
 const apiUrl = `${process.env.BACK_END_URL}/api/users/plan`;
 
-export async function getCurrentPlan(): Promise<Plan[]> {
+export interface CurrentPlanResponse {
+    data?: {
+        plan?: Plan;
+    };
+}
+
+export async function getCurrentPlan(): Promise<CurrentPlanResponse> {
     const session = await auth();
      if(!session?.accessToken){
         throw new Error('please log in ')
