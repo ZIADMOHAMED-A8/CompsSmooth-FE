@@ -1,4 +1,5 @@
 "use server";
+import { toActionResult, ActionError } from "@/app/helpers/actionResult";
 
 import { SignupFormValues } from "@/schemas/signupSchema";
 import { signIn } from "@/app/auth"; 
@@ -16,12 +17,12 @@ export interface SignupResponse {
   refreshToken: string;
 }
 
-export async function signupAction(
+async function signupActionImpl(
   payload: SignupFormValues
 ): Promise<SignupResponse> {
   const flow = await readOtpFlow();
   if (!flow?.verificationToken || flow.purpose !== "SIGN_UP" || flow.email !== payload.email.trim().toLowerCase()) {
-    throw new Error("Your verification session has expired. Please verify your email again.");
+    throw new ActionError("Your verification session has expired. Please verify your email again.");
   }
 
   const response = await customFetch(
@@ -39,7 +40,7 @@ export async function signupAction(
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(
+    throw new ActionError(
       data?.message || "Unable to create your account."
     );
   }
@@ -52,4 +53,8 @@ export async function signupAction(
   await clearOtpFlow();
 
   return data;
+}
+
+export async function signupAction(...args: Parameters<typeof signupActionImpl>) {
+  return toActionResult(() => signupActionImpl(...args));
 }

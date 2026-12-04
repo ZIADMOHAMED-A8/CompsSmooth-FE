@@ -1,5 +1,7 @@
 "use client";
 
+import { unwrapAction } from "@/app/helpers/actionResult";
+
 import { useQuery } from "@tanstack/react-query";
 
 import { getRecentCompsAction } from "../actions/getRecentCompsAction";
@@ -12,7 +14,7 @@ export function useRecentComps(
     queryKey: ["recent-comps", page, limit],
 
     queryFn: () =>
-      getRecentCompsAction({
+      unwrapAction(getRecentCompsAction)({
         page,
         limit,
       }),

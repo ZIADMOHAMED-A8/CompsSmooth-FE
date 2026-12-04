@@ -1,4 +1,5 @@
 "use server";
+import { toActionResult, ActionError } from "@/app/helpers/actionResult";
 
 import {
   CreateCheckoutSessionPayload,
@@ -8,12 +9,12 @@ import { auth } from "@/app/auth";
 import { customFetch } from "@/app/helpers/customFetch";
 
 const apiUrl = `${process.env.BACK_END_URL}/api/users/create-checkout-session`;
-export async function createCheckoutSessionAction(
+async function createCheckoutSessionActionImpl(
   payload: CreateCheckoutSessionPayload
 ): Promise<CreateCheckoutSessionResponse> {
 const session = await auth();
 if (!session?.accessToken) {
-  throw new Error("please log in");
+  throw new ActionError("please log in");
 }
 const token=`Bearer ${session.accessToken}`
 console.log(token);
@@ -31,10 +32,14 @@ console.log(token);
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(
+    throw new ActionError(
       data?.message || "Failed to create checkout session."
     );
   }
 
   return data;
+}
+
+export async function createCheckoutSessionAction(...args: Parameters<typeof createCheckoutSessionActionImpl>) {
+  return toActionResult(() => createCheckoutSessionActionImpl(...args));
 }

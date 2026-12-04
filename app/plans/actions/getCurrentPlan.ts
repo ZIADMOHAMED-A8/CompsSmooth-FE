@@ -1,4 +1,5 @@
 "use server";
+import { toActionResult, ActionError } from "@/app/helpers/actionResult";
 
 import { auth } from "@/app/auth";
 import { Plan } from "../types/plan.types";
@@ -12,10 +13,10 @@ export interface CurrentPlanResponse {
     };
 }
 
-export async function getCurrentPlan(): Promise<CurrentPlanResponse> {
+async function getCurrentPlanImpl(): Promise<CurrentPlanResponse> {
     const session = await auth();
      if(!session?.accessToken){
-        throw new Error('please log in ')
+        throw new ActionError('please log in ')
      }
     const token = `Bearer ${session?.accessToken}`
    
@@ -31,10 +32,14 @@ export async function getCurrentPlan(): Promise<CurrentPlanResponse> {
     const data = await response.json();
 
     if (!response.ok) {
-        throw new Error(
+        throw new ActionError(
             data?.message || "Failed to fetch your current plan."
         );
     }
 
     return data;
+}
+
+export async function getCurrentPlan(...args: Parameters<typeof getCurrentPlanImpl>) {
+  return toActionResult(() => getCurrentPlanImpl(...args));
 }
