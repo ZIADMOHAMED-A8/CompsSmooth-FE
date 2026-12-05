@@ -28,7 +28,7 @@ export function PlanAction({
       },
       {
         onSuccess: (data) => {
-          console.log(data)
+          // Paddle's checkout URL: /checkout?_ptxn=<transaction id>
           window.location.href = data.data.url;
         },
       }
