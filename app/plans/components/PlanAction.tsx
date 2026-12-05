@@ -8,6 +8,7 @@ import {
 import { useCreateCheckoutSession } from "../hooks/useCreateCheckoutSession";
 import { Plan } from "../types/plan.types";
 import { useGetCurrentPlan } from "../hooks/usegetCurrentPlan";
+import { siteInfo } from "@/app/legal/siteInfo";
 
 interface PlanActionProps {
   plan: Plan;
@@ -44,7 +45,7 @@ export function PlanAction({
 if (plan.plan === "ENTERPRISE") {
   return (
     <a
-      href="mailto:badry8977@gmail.com"
+      href={`mailto:${siteInfo.contactEmail}?subject=CompSmooth%20Enterprise`}
       className="
         mt-5 flex h-9 w-full
         items-center justify-center gap-1.5
