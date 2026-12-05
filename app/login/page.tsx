@@ -6,6 +6,7 @@ import { SSOButtons } from "./components/SSOButtons";
 import { LoginForm } from "./components/LoginForm";
 import { SystemStatus } from "./components/systemStatus";
 import { BrandHeader } from "./components/BrandHeader";
+import { PublicLinks } from "@/app/components/public/PublicFooter";
 
 
 export default function LoginPage() {
@@ -23,8 +24,10 @@ export default function LoginPage() {
 
           <LoginForm />
 
-      
+
         </section>
+
+        <PublicLinks className="mt-6 justify-center text-[12px] text-[#687382]" />
 
       </div>
     </main>

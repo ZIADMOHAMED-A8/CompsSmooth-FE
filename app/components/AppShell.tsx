@@ -19,7 +19,15 @@ const navigation = [
   { label: "Profile", href: "/profile", icon: Settings2 },
 ];
 
-const standaloneRoutes = ["/login", "/signup", "/reset-password"];
+const standaloneRoutes = [
+  "/login",
+  "/signup",
+  "/reset-password",
+  "/pricing",
+  "/terms",
+  "/privacy",
+  "/refund-policy",
+];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();

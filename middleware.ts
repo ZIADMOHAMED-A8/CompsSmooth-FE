@@ -2,6 +2,8 @@
 import { auth } from "@/app/auth";
 import { NextResponse } from "next/server";
 const publicRoutes = ["/login", "/signup", "/reset-password"];
+// Open to everyone, signed in or not (pricing and legal pages, e.g. for Paddle review).
+const openRoutes = ["/pricing", "/terms", "/privacy", "/refund-policy"];
 
 const isRoute = (pathname: string, route: string) =>
   pathname === route || pathname.startsWith(`${route}/`);
@@ -9,6 +11,11 @@ const isRoute = (pathname: string, route: string) =>
 export default auth((req) => {
   const isLoggedIn = !!req.auth?.accessToken;
   const { pathname } = req.nextUrl;
+
+  if (openRoutes.some((route) => isRoute(pathname, route))) {
+    return NextResponse.next();
+  }
+
   const isPublicRoute = publicRoutes.some((route) => isRoute(pathname, route));
 
   if (isLoggedIn && isPublicRoute) {

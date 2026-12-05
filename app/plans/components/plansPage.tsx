@@ -1,11 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
-import { Check, ChevronDown, CreditCard, Minus, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { CreditCard, ShieldCheck } from "lucide-react";
 
 import { usePlans } from "../hooks/useGetPlans";
 import { PlanCard } from "./PlanCard";
-import { planComparison, planFaqs } from "../data/plans";
+import { PlanComparisonTable } from "./PlanComparisonTable";
+import { PlanFaq } from "./PlanFaq";
 import { useUsage } from "@/app/usage/hooks/useUsage";
 import { formatDate } from "@/app/helpers/format";
 
@@ -66,7 +68,7 @@ export function PlansPage() {
               ))}
             </div>
 
-            <ComparisonTable
+            <PlanComparisonTable
               plans={displayPlans.map((plan) => ({
                 tier: plan.plan,
                 limit: plan.monthly_request_limit,
@@ -75,11 +77,18 @@ export function PlansPage() {
           </>
         )}
 
-        <FaqSection />
+        <PlanFaq />
 
         <p className="flex items-center justify-center gap-1.5 pb-2 text-[11px] text-[#9099a6]">
           <ShieldCheck size={12} />
-          Payments are processed securely through our checkout provider.
+          Payments are processed securely by Paddle, our Merchant of Record.
+        </p>
+
+        <p className="pb-2 text-center text-[11px] text-[#9099a6]">
+          By subscribing you agree to our{" "}
+          <Link href="/terms" className="underline hover:text-[#c96a00]">Terms of Service</Link>,{" "}
+          <Link href="/privacy" className="underline hover:text-[#c96a00]">Privacy Notice</Link> and{" "}
+          <Link href="/refund-policy" className="underline hover:text-[#c96a00]">Refund Policy</Link>.
         </p>
       </div>
     </main>
@@ -145,109 +154,6 @@ function CurrentPlanBanner() {
             style={{ width: `${percent}%` }}
           />
         </div>
-      </div>
-    </section>
-  );
-}
-
-function ComparisonTable({
-  plans,
-}: {
-  plans: { tier: string; limit: number }[];
-}) {
-  if (plans.length === 0) return null;
-
-  return (
-    <section className="overflow-hidden rounded-[7px] border border-[#dce2ea] bg-white">
-      <div className="border-b border-[#e6e9ed] px-4 py-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
-          Compare
-        </p>
-        <h2 className="mt-1 text-[15px] font-semibold text-[#263241]">
-          Everything in each plan
-        </h2>
-      </div>
-
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[560px] text-left">
-          <thead>
-            <tr className="bg-[#fafbfc]">
-              <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#9099a6]">
-                Feature
-              </th>
-              {plans.map((plan) => (
-                <th
-                  key={plan.tier}
-                  className="px-4 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.06em] text-[#263241]"
-                >
-                  {plan.tier}
-                </th>
-              ))}
-            </tr>
-          </thead>
-
-          <tbody className="divide-y divide-[#edf0f3]">
-            <tr>
-              <td className="px-4 py-3 text-[12px] text-[#4f5b69]">Monthly requests</td>
-              {plans.map((plan) => (
-                <td key={plan.tier} className="px-4 py-3 text-center text-[12px] font-semibold text-[#18212f]">
-                  {plan.limit.toLocaleString()}
-                </td>
-              ))}
-            </tr>
-
-            {planComparison.map((row) => (
-              <tr key={row.label}>
-                <td className="px-4 py-3 text-[12px] text-[#4f5b69]">{row.label}</td>
-                {plans.map((plan) => {
-                  const value = row.values[plan.tier];
-
-                  return (
-                    <td key={plan.tier} className="px-4 py-3 text-center text-[12px] text-[#263241]">
-                      {value === true ? (
-                        <Check size={14} className="mx-auto text-[#178848]" aria-label="Included" />
-                      ) : value === false || value === undefined ? (
-                        <Minus size={14} className="mx-auto text-[#c6ced8]" aria-label="Not included" />
-                      ) : (
-                        value
-                      )}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
-}
-
-function FaqSection() {
-  return (
-    <section className="rounded-[7px] border border-[#dce2ea] bg-white">
-      <div className="border-b border-[#e6e9ed] px-4 py-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#d97706]">
-          FAQ
-        </p>
-        <h2 className="mt-1 text-[15px] font-semibold text-[#263241]">
-          Billing questions
-        </h2>
-      </div>
-
-      <div className="divide-y divide-[#edf0f3]">
-        {planFaqs.map((faq) => (
-          <details key={faq.question} className="group px-4 py-3">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[13px] font-medium text-[#263241]">
-              {faq.question}
-              <ChevronDown
-                size={14}
-                className="shrink-0 text-[#9099a6] transition-transform group-open:rotate-180"
-              />
-            </summary>
-            <p className="mt-2 text-[12px] leading-[1.6] text-[#687382]">{faq.answer}</p>
-          </details>
-        ))}
       </div>
     </section>
   );
