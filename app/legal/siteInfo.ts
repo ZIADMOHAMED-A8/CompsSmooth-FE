@@ -12,10 +12,10 @@ export const siteInfo = {
   websiteUrl: "https://compsmooth.site",
   contactEmail: "info@compsmooth.site",
   /** e.g. "England and Wales" or "the State of Delaware, USA". Leave empty to use generic wording. */
-  governingLaw: "",
+  governingLaw: "the Arab Republic of Egypt",
   /** Number of days after a purchase in which a full refund can be requested. */
   refundWindowDays: 14,
-  legalLastUpdated: "December 5, 2026",
+  legalLastUpdated: "December 6, 2026",
 } as const;
 
 export const publicPages = [

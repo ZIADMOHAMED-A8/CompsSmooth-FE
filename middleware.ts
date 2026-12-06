@@ -10,9 +10,8 @@ const openRoutes = ["/pricing", "/terms", "/privacy", "/refund-policy", "/refund
 // Matched exactly, not as a prefix: "/" is the public landing page (dashboard once signed in).
 const openExactRoutes = ["/"];
 
-// Primary domain: http:// and www. requests are sent to https://compsmooth.site.
-const primaryHost = "compsmooth.site";
-const canonicalHosts = [primaryHost, `www.${primaryHost}`];
+// HTTP -> HTTPS and apex/www redirects are handled by Vercel's domain settings, not here:
+// doing it in both places caused a redirect loop.
 
 const isRoute = (pathname: string, route: string) =>
   pathname === route || pathname.startsWith(`${route}/`);
@@ -20,13 +19,6 @@ const isRoute = (pathname: string, route: string) =>
 export default auth((req) => {
   const isLoggedIn = !!req.auth?.accessToken;
   const { pathname, search } = req.nextUrl;
-
-  // Only for the production domain, so localhost and preview deployments are untouched.
-  const host = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(":")[0].toLowerCase();
-  const protocol = req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", "");
-  if (canonicalHosts.includes(host) && (host !== primaryHost || protocol === "http")) {
-    return NextResponse.redirect(`https://${primaryHost}${pathname}${search}`, 308);
-  }
 
   if (
     openExactRoutes.includes(pathname) ||
