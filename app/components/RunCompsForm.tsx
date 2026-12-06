@@ -22,6 +22,7 @@ import {
 import { useSearchAddress } from "../hooks/useSearchAddress";
 import { RunCompsResults } from "./RunCompsResults";
 import { RunCompsResultsSkeleton } from "./RunCompsResultsSkeleton";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useIsAuthenticated } from "../auth/AuthStateProvider";
 import { ActionError } from "../helpers/actionResult";
@@ -203,7 +204,10 @@ export function RunCompsForm({
                 {!isAuthenticated && (
                     <p className="text-center text-[11px] text-[#8a94a1]">
                         Running comps requires a free account. You&apos;ll come right back to this
-                        property after you log in.
+                        property after you log in.{" "}
+                        <Link href="/#sample-report" className="font-medium text-[#c96a00] hover:underline">
+                            View a sample report
+                        </Link>
                     </p>
                 )}
 

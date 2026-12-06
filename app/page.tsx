@@ -12,6 +12,15 @@ export const metadata: Metadata = {
   title: "CompSmooth | Comps, ARV & Max Allowable Offer for Real Estate Investors",
   description:
     "CompSmooth pulls comparable sales, estimates after-repair value (ARV) and calculates your maximum allowable offer (MAO) in seconds. Built for real estate investors and wholesalers.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "CompSmooth",
+    url: "/",
+    title: "CompSmooth | Comps, ARV & Max Allowable Offer for Real Estate Investors",
+    description:
+      "Comparable sales, ARV and maximum allowable offer (MAO) in seconds for real estate investors and wholesalers.",
+  },
 };
 
 /** Property fields carried in the URL, e.g. when returning from /login?redirect=/?address=... */

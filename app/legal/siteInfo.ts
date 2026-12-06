@@ -6,7 +6,9 @@
 export const siteInfo = {
   productName: "CompSmooth",
   /** The legal name of the business or individual selling the service. */
-  legalName: "CompSmooth",
+  legalName: "Ziad Mohamed",
+  /** How the operator is described on legal pages and in the footer. */
+  operatorDescription: "Ziad Mohamed, operating as CompSmooth",
   websiteUrl: "https://compsmooth.site",
   contactEmail: "info@compsmooth.site",
   /** e.g. "England and Wales" or "the State of Delaware, USA". Leave empty to use generic wording. */
@@ -20,5 +22,5 @@ export const publicPages = [
   { label: "Pricing", href: "/pricing" },
   { label: "Terms of Service", href: "/terms" },
   { label: "Privacy Notice", href: "/privacy" },
-  { label: "Refund Policy", href: "/refund-policy" },
+  { label: "Refund Policy", href: "/refund" },
 ] as const;

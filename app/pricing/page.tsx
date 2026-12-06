@@ -15,6 +15,14 @@ export const metadata: Metadata = {
   title: "Pricing | CompSmooth",
   description:
     "CompSmooth plans and prices in USD: comparable sales, ARV and maximum allowable offer (MAO) for real estate investors and wholesalers. Billed monthly through Paddle; cancel any time.",
+  alternates: { canonical: "/pricing" },
+  openGraph: {
+    type: "website",
+    siteName: "CompSmooth",
+    url: "/pricing",
+    title: "Pricing | CompSmooth",
+    description: "CompSmooth plans and prices in USD, billed monthly through Paddle, our Merchant of Record.",
+  },
 };
 
 const enterprisePlan: Plan = {
@@ -77,7 +85,7 @@ export default async function PricingPage() {
             {siteInfo.refundWindowDays}-day money-back guarantee. See our{" "}
             <Link href="/terms" className="underline hover:text-[#c96a00]">Terms of Service</Link>,{" "}
             <Link href="/privacy" className="underline hover:text-[#c96a00]">Privacy Notice</Link> and{" "}
-            <Link href="/refund-policy" className="underline hover:text-[#c96a00]">Refund Policy</Link>.
+            <Link href="/refund" className="underline hover:text-[#c96a00]">Refund Policy</Link>.
           </p>
         </div>
       </main>

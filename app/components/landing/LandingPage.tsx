@@ -5,6 +5,7 @@ import {
   Calculator,
   Check,
   ChevronDown,
+  FileText,
   Gauge,
   History,
   Mail,
@@ -21,6 +22,8 @@ import { RunCompsForm, type RunCompsInitialValues } from "@/app/components/RunCo
 import { siteInfo } from "@/app/legal/siteInfo";
 import { getPublicPlans } from "@/app/pricing/getPublicPlans";
 import { planPresentation } from "@/app/plans/data/plans";
+import { RunCompsResults } from "@/app/components/RunCompsResults";
+import { sampleReport } from "./sampleReport";
 
 const steps: { icon: LucideIcon; title: string; text: string }[] = [
   {
@@ -73,7 +76,7 @@ const features: { icon: LucideIcon; title: string; text: string }[] = [
   },
 ];
 
-const faqs: { question: string; answer: string }[] = [
+const faqs: { question: string; answer: string; link?: { href: string; label: string } }[] = [
   {
     question: "What is CompSmooth?",
     answer:
@@ -91,7 +94,8 @@ const faqs: { question: string; answer: string }[] = [
   },
   {
     question: "Can I cancel, and do you offer refunds?",
-    answer: `Yes. You can cancel any time and keep access until the end of the period you've paid for. New paid subscriptions come with a ${siteInfo.refundWindowDays}-day money-back guarantee. See our Refund Policy for details.`,
+    answer: `Yes. You can cancel any time and keep access until the end of the period you've paid for. New paid subscriptions come with a ${siteInfo.refundWindowDays}-day money-back guarantee from the initial purchase date: email ${siteInfo.contactEmail} or contact Paddle buyer support, and the refund is processed by Paddle.`,
+    link: { href: "/refund", label: "See our Refund Policy for details." },
   },
 ];
 
@@ -133,6 +137,13 @@ export async function LandingPage({ initialValues }: { initialValues?: RunCompsI
                 >
                   Log in
                 </Link>
+                <a
+                  href="#sample-report"
+                  className="flex h-10 items-center gap-1.5 px-2 text-[14px] font-semibold text-[#c96a00] hover:underline"
+                >
+                  <FileText size={14} />
+                  View sample report
+                </a>
               </div>
 
               <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-[#687382]">
@@ -149,6 +160,41 @@ export async function LandingPage({ initialValues }: { initialValues?: RunCompsI
             <div id="try-it" className="min-w-0">
               <RunCompsForm initialValues={initialValues} />
             </div>
+          </div>
+        </section>
+
+        {/* Sample report: real output UI with illustrative data, viewable without an account */}
+        <section id="sample-report" className="scroll-mt-16 border-b border-[#e4e8ed]">
+          <div className="mx-auto w-full max-w-[900px] px-5 py-14">
+            <SectionHeading eyebrow="Sample report" title="See exactly what you get for every property" />
+            <p className="mx-auto mt-3 max-w-[620px] text-center text-[13px] leading-[1.6] text-[#687382]">
+              An example run with $45,000 in repairs and a $25,000 target profit: ARV range, weighted comparable
+              sales, a confidence score and the resulting maximum allowable offer.
+            </p>
+
+            <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-[#dce2e8] bg-[#dce2e8] sm:grid-cols-4">
+              {[
+                { label: "Median ARV", value: "$285,000" },
+                { label: "ARV × 70%", value: "$199,500" },
+                { label: "Repairs + profit", value: "− $70,000" },
+                { label: "Max allowable offer", value: "$129,500", highlighted: true },
+              ].map(({ label, value, highlighted }) => (
+                <div key={label} className={`px-4 py-3 ${highlighted ? "bg-[#fffaf3]" : "bg-white"}`}>
+                  <p className="text-[11px] font-medium text-[#9099a6]">{label}</p>
+                  <p className={`mt-1 text-[17px] font-semibold ${highlighted ? "text-[#c46d00]" : "text-[#18212f]"}`}>
+                    {value}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="min-w-0 overflow-x-auto">
+              <RunCompsResults result={sampleReport} />
+            </div>
+
+            <p className="mt-3 text-center text-[11px] text-[#9099a6]">
+              Sample data for illustration only: the subject and comparable addresses are fictional.
+            </p>
           </div>
         </section>
 
@@ -265,7 +311,17 @@ export async function LandingPage({ initialValues }: { initialValues?: RunCompsI
                       className="shrink-0 text-[#9099a6] transition-transform group-open:rotate-180"
                     />
                   </summary>
-                  <p className="mt-2 text-[13px] leading-[1.65] text-[#687382]">{faq.answer}</p>
+                  <p className="mt-2 text-[13px] leading-[1.65] text-[#687382]">
+                    {faq.answer}
+                    {faq.link && (
+                      <>
+                        {" "}
+                        <Link href={faq.link.href} className="font-medium text-[#c96a00] hover:underline">
+                          {faq.link.label}
+                        </Link>
+                      </>
+                    )}
+                  </p>
                 </details>
               ))}
             </div>
