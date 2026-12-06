@@ -7,16 +7,17 @@ import { useRouter } from "next/navigation";
 import { loginAction } from "../actions/loginAction";
 import type { LoginFormValues } from "@/schemas/loginSchema";
 
-export function useLogin() {
+export function useLogin(redirectTo = "/") {
   const router = useRouter();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (payload: LoginFormValues) => unwrapAction(loginAction)(payload),
     onSuccess: () => {
-      // Drop anything cached for a previous user, then go to the dashboard with the new session.
+      // Drop anything cached for a previous user, then return to where the visitor
+      // came from (already sanitised to a same-site path) with the new session.
       queryClient.clear();
-      router.replace("/");
+      router.replace(redirectTo);
       router.refresh();
     },
   });

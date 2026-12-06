@@ -1,18 +1,17 @@
 "use server";
 import { toActionResult, ActionError } from "@/app/helpers/actionResult";
 
-import { auth } from "@/app/auth";
+import { requireAccessToken } from "@/app/helpers/requireSession";
 import { customFetch } from "@/app/helpers/customFetch";
 import type { ChangePasswordPayload, ChangePasswordResponse } from "../types/profile.types";
 
 async function changePasswordActionImpl(payload: ChangePasswordPayload): Promise<ChangePasswordResponse> {
-  const session = await auth();
-  if (!session?.accessToken) throw new ActionError("Your session has expired. Please sign in again.");
+  const accessToken = await requireAccessToken("Your session has expired. Please sign in again.");
 
   const response = await customFetch(`${process.env.BACK_END_URL}/api/users/change-password`, {
     method: "PATCH",
     headers: {
-      Authorization: `Bearer ${session.accessToken}`,
+      Authorization: `Bearer ${accessToken}`,
       "Content-Type": "application/json",
     },
     credentials: "include",

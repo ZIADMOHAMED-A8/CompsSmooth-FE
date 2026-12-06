@@ -26,7 +26,7 @@ export function PublicLinks({ className = "" }: { className?: string }) {
         </Link>
       ))}
       <a href={`mailto:${siteInfo.contactEmail}`} className="hover:text-[#c96a00] hover:underline">
-        Contact
+        Contact: {siteInfo.contactEmail}
       </a>
     </nav>
   );

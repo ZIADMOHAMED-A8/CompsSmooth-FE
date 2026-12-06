@@ -18,11 +18,11 @@ import {
 } from "@/schemas/loginSchema";
 import { useLogin } from "../hooks/useLogin";
 
-export function LoginForm() {
+export function LoginForm({ redirectTo = "/" }: { redirectTo?: string }) {
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(false);
 
-  const login = useLogin();
+  const login = useLogin(redirectTo);
 
   const {
     register,

@@ -5,6 +5,7 @@ import {
     ArrowRight,
     Calculator,
     Home,
+    LockKeyhole,
     Search,
     ShieldCheck,
     TrendingUp,
@@ -21,11 +22,38 @@ import {
 import { useSearchAddress } from "../hooks/useSearchAddress";
 import { RunCompsResults } from "./RunCompsResults";
 import { RunCompsResultsSkeleton } from "./RunCompsResultsSkeleton";
+import { useRouter } from "next/navigation";
+import { useIsAuthenticated } from "../auth/AuthStateProvider";
+import { ActionError } from "../helpers/actionResult";
+import { loginUrlFor } from "../helpers/redirectTarget";
+import { UNAUTHENTICATED_STATUS } from "../helpers/authStatus";
+
+export interface RunCompsInitialValues {
+    address?: string;
+    repairs?: number;
+    desired_profit?: number;
+}
+
+/** "/" with the property in the query string, so login can bring the visitor straight back to it. */
+function propertyReturnPath(values: RunCompsFormValues) {
+    const params = new URLSearchParams({
+        address: values.address,
+        repairs: String(values.repairs),
+        desired_profit: String(values.desired_profit),
+    });
+    return `/?${params.toString()}`;
+}
 
 
 
-export function RunCompsForm() {
+export function RunCompsForm({
+    initialValues,
+}: {
+    initialValues?: RunCompsInitialValues;
+}) {
     const runComps = useSearchAddress();
+    const isAuthenticated = useIsAuthenticated();
+    const router = useRouter();
 
     const {
         register,
@@ -35,14 +63,28 @@ export function RunCompsForm() {
         resolver: zodResolver(runCompsSchema),
 
         defaultValues: {
-            address: "",
-            repairs: 0,
-            desired_profit: 0,
+            address: initialValues?.address ?? "",
+            repairs: initialValues?.repairs ?? 0,
+            desired_profit: initialValues?.desired_profit ?? 0,
         },
     });
 
     function onSubmit(data: RunCompsFormValues) {
-        runComps.mutate(data);
+        // Running comps needs an account: never call the API for logged-out visitors,
+        // send them to login and bring them back to this property afterwards.
+        if (!isAuthenticated) {
+            router.push(loginUrlFor(propertyReturnPath(data)));
+            return;
+        }
+
+        runComps.mutate(data, {
+            onError: (error) => {
+                // Session expired between page load and submit.
+                if (error instanceof ActionError && error.status === UNAUTHENTICATED_STATUS) {
+                    router.push(loginUrlFor(propertyReturnPath(data)));
+                }
+            },
+        });
     }
 
     return (
@@ -132,6 +174,11 @@ export function RunCompsForm() {
                 >
                     {runComps.isPending ? (
                         "Running Analysis..."
+                    ) : !isAuthenticated ? (
+                        <>
+                            <LockKeyhole size={11} />
+                            Log in to Run Comps
+                        </>
                     ) : (
                         <>
                             Run Comp Model
@@ -150,6 +197,13 @@ export function RunCompsForm() {
                 {runComps.isError && (
                     <p className="text-[12px] text-red-500">
                         {runComps.error.message}
+                    </p>
+                )}
+
+                {!isAuthenticated && (
+                    <p className="text-center text-[11px] text-[#8a94a1]">
+                        Running comps requires a free account. You&apos;ll come right back to this
+                        property after you log in.
                     </p>
                 )}
 

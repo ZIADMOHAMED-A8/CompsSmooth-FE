@@ -1,13 +1,12 @@
 "use server";
 import { toActionResult, ActionError } from "@/app/helpers/actionResult";
 
-import { auth } from "@/app/auth";
+import { requireAccessToken } from "@/app/helpers/requireSession";
 import { UsageResponse } from "../types/usage.types";
 import { customFetch } from "@/app/helpers/customFetch";
 
 async function getUsageActionImpl(): Promise<UsageResponse> {
-    const session = await auth()
-    const token = `Bearer ${session?.accessToken}`
+    const token = `Bearer ${await requireAccessToken()}`
     const apiUrl = `${process.env.BACK_END_URL}/api/users/plan`;
     console.log(apiUrl,'usage url')
 

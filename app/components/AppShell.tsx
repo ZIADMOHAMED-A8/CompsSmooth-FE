@@ -7,16 +7,17 @@ import {
   ChartNoAxesCombined,
   CreditCard,
   House,
+  LogIn,
   LogOut,
   Settings2,
 } from "lucide-react";
 import type { ReactNode } from "react";
 
 const navigation = [
-  { label: "Dashboard", href: "/", icon: House },
-  { label: "Usage", href: "/usage", icon: ChartNoAxesCombined },
-  { label: "Plans", href: "/plans", icon: CreditCard },
-  { label: "Profile", href: "/profile", icon: Settings2 },
+  { label: "Dashboard", href: "/", icon: House, private: false },
+  { label: "Usage", href: "/usage", icon: ChartNoAxesCombined, private: true },
+  { label: "Plans", href: "/plans", icon: CreditCard, private: false },
+  { label: "Profile", href: "/profile", icon: Settings2, private: true },
 ];
 
 const standaloneRoutes = [
@@ -27,14 +28,28 @@ const standaloneRoutes = [
   "/terms",
   "/privacy",
   "/refund-policy",
+  "/refund",
 ];
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({
+  children,
+  isAuthenticated,
+}: {
+  children: ReactNode;
+  isAuthenticated: boolean;
+}) {
   const pathname = usePathname();
 
-  if (standaloneRoutes.some((route) => pathname.startsWith(route))) {
+  // Logged-out visitors on "/" get the public landing page, which has its own header and footer.
+  if (
+    (!isAuthenticated && pathname === "/") ||
+    standaloneRoutes.some((route) => pathname.startsWith(route))
+  ) {
     return <>{children}</>;
   }
+
+  // Usage and Profile are account-only, so they are not offered to logged-out visitors.
+  const visibleNavigation = navigation.filter((item) => isAuthenticated || !item.private);
 
   return (
     <div className="min-h-screen bg-[#f7f8fa]">
@@ -99,7 +114,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               lg:block lg:space-y-1
             "
           >
-            {navigation.map(({ label, href, icon: Icon }) => {
+            {visibleNavigation.map(({ label, href, icon: Icon }) => {
               const active =
                 href === "/"
                   ? pathname === "/"
@@ -173,6 +188,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             lg:border-l-0 lg:border-t lg:p-3
           "
         >
+          {isAuthenticated ? (
           <button
             type="button"
             title="Log out"
@@ -208,6 +224,42 @@ export function AppShell({ children }: { children: ReactNode }) {
               Log out
             </span>
           </button>
+          ) : (
+          <Link
+            href="/login"
+            title="Log in"
+            className="
+              flex h-[58px] w-[58px] flex-col
+              items-center justify-center gap-1
+              overflow-hidden rounded-md
+              text-[11px] font-medium text-[#687384]
+              transition-colors
+              hover:bg-[#fff4e8] hover:text-[#b85f00]
+
+              lg:h-10 lg:w-full lg:flex-row
+              lg:justify-start lg:gap-3
+              lg:px-[13px] lg:text-left lg:text-[15px]
+            "
+          >
+            <LogIn
+              size={17}
+              strokeWidth={1.8}
+              className="shrink-0"
+            />
+
+            <span
+              className="
+                whitespace-nowrap
+                lg:opacity-0 lg:transition-opacity
+                lg:delay-75
+                lg:group-hover/sidebar:opacity-100
+                lg:group-focus-within/sidebar:opacity-100
+              "
+            >
+              Log in
+            </span>
+          </Link>
+          )}
         </div>
       </aside>
 

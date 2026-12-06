@@ -1,7 +1,7 @@
 "use server";
 import { toActionResult, ActionError } from "@/app/helpers/actionResult";
 
-import { auth } from "@/app/auth";
+import { requireAccessToken } from "@/app/helpers/requireSession";
 import { Plan } from "../types/plan.types";
 import { customFetch } from "@/app/helpers/customFetch";
 
@@ -14,11 +14,7 @@ export interface CurrentPlanResponse {
 }
 
 async function getCurrentPlanImpl(): Promise<CurrentPlanResponse> {
-    const session = await auth();
-     if(!session?.accessToken){
-        throw new ActionError('please log in ')
-     }
-    const token = `Bearer ${session?.accessToken}`
+    const token = `Bearer ${await requireAccessToken()}`
    
     const response = await customFetch(apiUrl, {
         method: "GET",
