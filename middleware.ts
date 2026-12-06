@@ -1,18 +1,26 @@
 // middleware.ts
 import { auth } from "@/app/auth";
 import { NextResponse } from "next/server";
+
+// Auth pages: logged-in users are sent to the dashboard instead.
 const publicRoutes = ["/login", "/signup", "/reset-password"];
 // Open to everyone, signed in or not (pricing and legal pages, e.g. for Paddle review).
-const openRoutes = ["/pricing", "/terms", "/privacy", "/refund-policy"];
+// No geo or bot checks run here, so crawlers get a plain 200.
+const openRoutes = ["/pricing", "/terms", "/privacy", "/refund-policy", "/refund"];
+// Matched exactly, not as a prefix: "/" is the public landing page (dashboard once signed in).
+const openExactRoutes = ["/"];
 
 const isRoute = (pathname: string, route: string) =>
   pathname === route || pathname.startsWith(`${route}/`);
 
 export default auth((req) => {
   const isLoggedIn = !!req.auth?.accessToken;
-  const { pathname } = req.nextUrl;
+  const { pathname, search } = req.nextUrl;
 
-  if (openRoutes.some((route) => isRoute(pathname, route))) {
+  if (
+    openExactRoutes.includes(pathname) ||
+    openRoutes.some((route) => isRoute(pathname, route))
+  ) {
     return NextResponse.next();
   }
 
@@ -22,9 +30,10 @@ export default auth((req) => {
     return NextResponse.redirect(new URL("/", req.nextUrl));
   }
 
+  // Everything else (/profile, /usage, /plans, /checkout, ...) needs a session.
   if (!isLoggedIn && !isPublicRoute) {
     const loginUrl = new URL("/login", req.nextUrl);
-    loginUrl.searchParams.set("callbackUrl", req.nextUrl.href);
+    loginUrl.searchParams.set("redirect", `${pathname}${search}`);
     return NextResponse.redirect(loginUrl);
   }
 

@@ -1,7 +1,7 @@
 "use server";
 import { toActionResult, ActionError } from "@/app/helpers/actionResult";
 
-import { auth } from "../auth";
+import { requireAccessToken } from "../helpers/requireSession";
 import type {
   RunCompsRequest,
   RunCompsResponse,
@@ -12,8 +12,8 @@ async function runCompsActionImpl(
   payload: RunCompsRequest
 ): Promise<RunCompsResponse> {
   const apiUrl = `${process.env.BACK_END_URL}/api/property`;
-  const session = await auth()
-  const token = `Bearer ${session?.accessToken}`
+  // Server-side guard: running comps requires a signed-in user (401 otherwise).
+  const token = `Bearer ${await requireAccessToken("Please log in to run comps.")}`
   const response = await customFetch(apiUrl, {
     method: "POST",
     headers: {

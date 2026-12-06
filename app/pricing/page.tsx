@@ -9,10 +9,12 @@ import { planPresentation } from "@/app/plans/data/plans";
 import { PlanComparisonTable } from "@/app/plans/components/PlanComparisonTable";
 import { PlanFaq } from "@/app/plans/components/PlanFaq";
 import type { Plan } from "@/app/plans/types/plan.types";
+import { getPublicPlans } from "./getPublicPlans";
 
 export const metadata: Metadata = {
   title: "Pricing | CompSmooth",
-  description: "CompSmooth plans and pricing: comparable sales, ARV and max allowable offer in seconds.",
+  description:
+    "CompSmooth plans and prices in USD: comparable sales, ARV and maximum allowable offer (MAO) for real estate investors and wholesalers. Billed monthly through Paddle; cancel any time.",
 };
 
 const enterprisePlan: Plan = {
@@ -21,22 +23,6 @@ const enterprisePlan: Plan = {
   price: "Custom",
   monthly_request_limit: 50000,
 };
-
-/** The plans endpoint is public, so this page needs no session. Cached for an hour. */
-async function getPublicPlans(): Promise<Plan[] | null> {
-  try {
-    const response = await fetch(`${process.env.BACK_END_URL}/api/plans`, {
-      next: { revalidate: 3600 },
-    });
-
-    if (!response.ok) return null;
-
-    const data = await response.json();
-    return data?.data?.plans ?? null;
-  } catch {
-    return null;
-  }
-}
 
 export default async function PricingPage() {
   const plans = await getPublicPlans();
@@ -125,6 +111,14 @@ function PublicPlanCard({ plan }: { plan: Plan }) {
           {isNumericPrice && <span className="ml-0.5 text-[13px] text-[#52627d]">/mo</span>}
         </div>
       </div>
+
+      <p className="mt-1 text-right text-[11px] text-[#8b95a2]">
+        {!isNumericPrice
+          ? "Quoted per contract"
+          : Number(price) === 0
+            ? "No charge"
+            : "USD, billed monthly"}
+      </p>
 
       <p className="mt-3 min-h-[62px] text-[13px] leading-[1.7] text-[#65738b]">{presentation?.description}</p>
 

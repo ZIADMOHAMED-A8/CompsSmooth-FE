@@ -1,7 +1,7 @@
 "use server";
 import { toActionResult, ActionError } from "@/app/helpers/actionResult";
 
-import { auth } from "@/app/auth";
+import { requireAccessToken } from "@/app/helpers/requireSession";
 import { customFetch } from "@/app/helpers/customFetch";
 
 import type {
@@ -17,13 +17,7 @@ function getProfileUrl() {
 }
 
 async function getAuthorizationHeader() {
-  const session = await auth();
-
-  if (!session?.accessToken) {
-    throw new ActionError("Authentication token is required");
-  }
-
-  return `Bearer ${session.accessToken}`;
+  return `Bearer ${await requireAccessToken()}`;
 }
 
 async function getErrorMessage(response: Response) {

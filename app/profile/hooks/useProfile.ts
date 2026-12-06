@@ -7,6 +7,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import { useIsAuthenticated } from "@/app/auth/AuthStateProvider";
 
 import {
   getProfileAction,
@@ -17,8 +18,11 @@ import type { UpdateProfilePayload } from "../types/profile.types";
 const profileQueryKey = ["profile"];
 
 export function useProfile() {
+  const isAuthenticated = useIsAuthenticated();
+
   return useQuery({
     queryKey: profileQueryKey,
+    enabled: isAuthenticated,
     queryFn: () => unwrapAction(getProfileAction)(),
   });
 }

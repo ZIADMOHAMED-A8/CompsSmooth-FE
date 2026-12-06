@@ -5,18 +5,14 @@ import {
   CreateCheckoutSessionPayload,
   CreateCheckoutSessionResponse,
 } from "../types/plan.types";
-import { auth } from "@/app/auth";
+import { requireAccessToken } from "@/app/helpers/requireSession";
 import { customFetch } from "@/app/helpers/customFetch";
 
 const apiUrl = `${process.env.BACK_END_URL}/api/users/create-checkout-session`;
 async function createCheckoutSessionActionImpl(
   payload: CreateCheckoutSessionPayload
 ): Promise<CreateCheckoutSessionResponse> {
-const session = await auth();
-if (!session?.accessToken) {
-  throw new ActionError("please log in");
-}
-const token=`Bearer ${session.accessToken}`
+const token = `Bearer ${await requireAccessToken()}`
 console.log(token);
   const response = await customFetch(apiUrl, {
     method: "POST",

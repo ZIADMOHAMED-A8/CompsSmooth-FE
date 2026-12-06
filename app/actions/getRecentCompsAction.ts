@@ -1,6 +1,6 @@
 "use server";
 import { toActionResult, ActionError } from "@/app/helpers/actionResult";
-import { auth } from "../auth";
+import { requireAccessToken } from "../helpers/requireSession";
 import {
     GetRecentCompsParams,
     RecentCompsResponse,
@@ -11,8 +11,7 @@ async function getRecentCompsActionImpl({
     page = 1,
     limit = 20,
 }: GetRecentCompsParams = {}): Promise<RecentCompsResponse> {
-    const session = await auth()
-    const token = `Bearer ${session?.accessToken}`
+    const token = `Bearer ${await requireAccessToken()}`
     const searchParams = new URLSearchParams({
         page: String(page),
         limit: String(limit),
