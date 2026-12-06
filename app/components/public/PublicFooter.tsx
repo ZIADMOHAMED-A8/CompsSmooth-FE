@@ -5,12 +5,19 @@ import { publicPages, siteInfo } from "@/app/legal/siteInfo";
 export function PublicFooter() {
   return (
     <footer className="border-t border-[#e4e8ed] bg-white">
-      <div className="mx-auto flex w-full max-w-[1150px] flex-col gap-3 px-5 py-6 text-[12px] text-[#687382] sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {new Date().getFullYear()} {siteInfo.legalName}. All rights reserved.
+      <div className="mx-auto w-full max-w-[1150px] px-5 py-6 text-[12px] text-[#687382]">
+        <p className="max-w-[760px] text-[11px] italic leading-[1.6] text-[#8b95a2]">
+          {siteInfo.productName} provides automated real estate data estimates for informational purposes only and
+          does not constitute a licensed appraisal, legal, or financial advice.
         </p>
 
-        <PublicLinks />
+        <div className="mt-4 flex flex-col gap-3 border-t border-[#edf0f3] pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {siteInfo.operatorDescription}. All rights reserved.
+          </p>
+
+          <PublicLinks />
+        </div>
       </div>
     </footer>
   );

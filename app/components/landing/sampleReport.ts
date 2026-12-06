@@ -1,0 +1,100 @@
+import type { RunCompsResponse } from "@/app/types/runComps.types";
+
+/**
+ * Illustrative output for the public landing page, so visitors can see what a
+ * report looks like without an account. The address is fictional and the
+ * numbers are examples, not a valuation of a real property.
+ *
+ * MAO = (ARV median × 70%) − repairs − profit = 199,500 − 45,000 − 25,000 = 129,500
+ */
+export const sampleReport: RunCompsResponse = {
+  property: {
+    id: "sample",
+    address: "123 Sample Street",
+    city: "Atlanta",
+    state: "GA",
+    zip: "30318",
+    propertyId: "sample",
+    provider: "sample",
+    latitude: 33.7866,
+    longitude: -84.4313,
+    beds: 3,
+    baths: 2,
+    sqft: 1450,
+    year_built: 1962,
+    property_type: "Single family",
+    mao: 129500,
+    createdAt: "2026-01-01T00:00:00.000Z",
+  },
+  comps: {
+    address: "123 Sample Street, Atlanta, GA 30318",
+    subject: {
+      property_id: "sample",
+      beds: 3,
+      baths: 2,
+      sqft: 1450,
+      year_built: 1962,
+      latitude: 33.7866,
+      longitude: -84.4313,
+    },
+    method: "weighted_comps",
+    arv: { low: 268000, median: 285000, high: 301000 },
+    confidence: { score: 82, label: "HIGH" },
+    deal: { repairs: 45000, profit: 25000, arv_70: 199500, mao: 129500 },
+    deal_inputs_provided: ["repairs", "desired_profit"],
+    comps_used: 4,
+    tier: "SAMPLE",
+    flags: [],
+    search: { radius_miles: 0.75, days: 180 },
+    comps: [
+      {
+        address_display: "141 Example Avenue NW",
+        beds: 3,
+        full_baths: 2,
+        sqft: 1420,
+        year_built: 1960,
+        sale_price: 281000,
+        price_per_sqft: 198,
+        distance_miles: 0.21,
+        score: 9.4,
+        status: "Sold",
+      },
+      {
+        address_display: "88 Demo Drive NW",
+        beds: 3,
+        full_baths: 2,
+        sqft: 1510,
+        year_built: 1965,
+        sale_price: 294000,
+        price_per_sqft: 195,
+        distance_miles: 0.34,
+        score: 9.1,
+        status: "Sold",
+      },
+      {
+        address_display: "502 Placeholder Lane",
+        beds: 3,
+        full_baths: 1,
+        sqft: 1380,
+        year_built: 1958,
+        sale_price: 270000,
+        price_per_sqft: 196,
+        distance_miles: 0.48,
+        score: 8.6,
+        status: "Sold",
+      },
+      {
+        address_display: "17 Illustration Court",
+        beds: 4,
+        full_baths: 2,
+        sqft: 1560,
+        year_built: 1968,
+        sale_price: 299000,
+        price_per_sqft: 192,
+        distance_miles: 0.66,
+        score: 8.2,
+        status: "Sold",
+      },
+    ],
+  },
+};

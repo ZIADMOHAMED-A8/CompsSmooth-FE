@@ -10,21 +10,29 @@ import { siteInfo } from "@/app/legal/siteInfo";
 
 export const metadata: Metadata = {
   title: "Privacy Notice | CompSmooth",
-  description: "How CompSmooth collects, uses and protects your personal data.",
+  description:
+    "How CompSmooth, operated by Ziad Mohamed, collects, uses and protects your personal data. Payments are processed by Paddle.",
+  alternates: { canonical: "/privacy" },
+  openGraph: { type: "website", siteName: "CompSmooth", url: "/privacy", title: "Privacy Notice | CompSmooth" },
 };
 
-const { productName, legalName, websiteUrl } = siteInfo;
+const { productName, operatorDescription, websiteUrl } = siteInfo;
 
 export default function PrivacyPage() {
   return (
     <LegalDocument
       title="Privacy Notice"
       intro={
-        <p>
-          This Privacy Notice explains how {legalName} (&quot;we&quot;, &quot;us&quot;) collects, uses and protects
-          personal data when you visit {websiteUrl} or use {productName} (the &quot;Service&quot;). We are the
-          controller of the personal data described here.
-        </p>
+        <>
+          <p>
+            This Privacy Notice explains how {operatorDescription} (&quot;we&quot;, &quot;us&quot;) collects, uses
+            and protects personal data when you visit {websiteUrl} or use {productName} (the &quot;Service&quot;).
+          </p>
+          <p>
+            <strong>Data controller:</strong> {operatorDescription}. Contact: <ContactEmail />. Payments are processed
+            by Paddle.com, our Merchant of Record and payment processor.
+          </p>
+        </>
       }
     >
       <LegalSection title="1. Data we collect">
@@ -62,7 +70,8 @@ export default function PrivacyPage() {
       <LegalSection title="3. Who we share data with">
         <LegalList
           items={[
-            <><strong>Paddle</strong>, our Merchant of Record, which processes payments, taxes, invoices and refunds. Paddle handles your payment data under its own privacy notice at paddle.com/legal/privacy.</>,
+            <><strong>Paddle</strong>, our Merchant of Record, which processes payments, taxes, invoices and refunds. Paddle handles your payment data under its own{" "}
+              <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer" className="font-medium text-[#c96a00] hover:underline">privacy policy</a>.</>,
             <><strong>Service providers</strong> that host our infrastructure, send our emails and supply property data, acting on our instructions.</>,
             <><strong>Authorities or other parties</strong> when the law requires it, or to protect our rights, users or the public.</>,
             <><strong>A buyer or successor</strong> if our business is sold or reorganised, subject to this notice.</>,

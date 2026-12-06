@@ -88,7 +88,7 @@ export function PlansPage() {
           By subscribing you agree to our{" "}
           <Link href="/terms" className="underline hover:text-[#c96a00]">Terms of Service</Link>,{" "}
           <Link href="/privacy" className="underline hover:text-[#c96a00]">Privacy Notice</Link> and{" "}
-          <Link href="/refund-policy" className="underline hover:text-[#c96a00]">Refund Policy</Link>.
+          <Link href="/refund" className="underline hover:text-[#c96a00]">Refund Policy</Link>.
         </p>
       </div>
     </main>

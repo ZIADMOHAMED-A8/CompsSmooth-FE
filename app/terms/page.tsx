@@ -11,10 +11,13 @@ import { siteInfo } from "@/app/legal/siteInfo";
 
 export const metadata: Metadata = {
   title: "Terms of Service | CompSmooth",
-  description: "The terms that govern your use of CompSmooth.",
+  description:
+    "The terms that govern your use of CompSmooth, operated by Ziad Mohamed. Payments are processed by Paddle, our Merchant of Record.",
+  alternates: { canonical: "/terms" },
+  openGraph: { type: "website", siteName: "CompSmooth", url: "/terms", title: "Terms of Service | CompSmooth" },
 };
 
-const { productName, legalName, websiteUrl, governingLaw } = siteInfo;
+const { productName, legalName, operatorDescription, websiteUrl, governingLaw } = siteInfo;
 
 export default function TermsPage() {
   return (
@@ -25,7 +28,8 @@ export default function TermsPage() {
           <p>
             These Terms of Service (&quot;Terms&quot;) govern your access to and use of {productName}, the
             property comparable-sales and valuation service available at {websiteUrl} (the
-            &quot;Service&quot;), operated by {legalName} (&quot;we&quot;, &quot;us&quot; or &quot;our&quot;).
+            &quot;Service&quot;), owned and operated by {operatorDescription} (&quot;we&quot;, &quot;us&quot; or
+            &quot;our&quot;). {legalName} is the contracting party for these Terms.
           </p>
           <p>
             By creating an account or using the Service you agree to these Terms. If you are using the Service on
@@ -59,8 +63,13 @@ export default function TermsPage() {
       <LegalSection title="3. Plans, payments and renewals">
         <p>
           We offer a free plan and paid subscription plans. Our order process is conducted by our online reseller
-          Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service
-          inquiries and handles returns.
+          Paddle.com. Paddle.com is the Merchant of Record for all our orders: Paddle processes all payments and
+          billing, calculates and collects applicable sales tax and VAT, issues invoices and receipts, and handles
+          refunds and returns. Your purchase is also subject to{" "}
+          <a href="https://www.paddle.com/legal/invoiced-consumer-terms" target="_blank" rel="noopener noreferrer" className="font-medium text-[#c96a00] hover:underline">
+            Paddle&apos;s Buyer Terms
+          </a>
+          .
         </p>
         <LegalList
           items={[
@@ -73,7 +82,7 @@ export default function TermsPage() {
         />
         <p>
           Refunds are covered by our{" "}
-          <Link href="/refund-policy" className="font-medium text-[#c96a00] hover:underline">
+          <Link href="/refund" className="font-medium text-[#c96a00] hover:underline">
             Refund Policy
           </Link>
           .
@@ -93,12 +102,24 @@ export default function TermsPage() {
         />
       </LegalSection>
 
-      <LegalSection title="5. Estimates are not appraisals">
+      <LegalSection title="5. Non-advisory and data tool disclaimer">
         <p>
-          Valuations, comparable sales and other outputs are automated estimates based on data from third-party and
-          public sources, which may be incomplete, delayed or inaccurate. They are provided for information only and
-          are not a formal appraisal, or financial, legal or investment advice. You are responsible for your own
-          decisions and should verify important information independently.
+          {productName} is a software and data calculation tool provided for informational purposes only.
+          Valuations, comparable sales, ARV, confidence scores, maximum allowable offers and other outputs are
+          automated estimates based on data from third-party and public sources, which may be incomplete, delayed or
+          inaccurate.
+        </p>
+        <LegalList
+          items={[
+            `${productName} does not provide licensed real estate appraisals, and its outputs are not a substitute for an appraisal by a licensed appraiser.`,
+            `${productName} does not provide real estate brokerage services and does not act as your agent or broker.`,
+            `${productName} does not provide financial, investment, legal or tax advice.`,
+          ]}
+        />
+        <p>
+          You are solely responsible for verifying property data and for any offer, purchase, sale or investment
+          decision you make. Consult appropriately licensed professionals before relying on any figure for a
+          transaction.
         </p>
       </LegalSection>
 
@@ -146,7 +167,7 @@ export default function TermsPage() {
 
       <LegalSection title="11. Governing law">
         <p>
-          These Terms are governed by the laws of{" "}
+          These Terms form an agreement between you and {operatorDescription}. They are governed by the laws of{" "}
           {governingLaw || `the country in which ${legalName} is established`}, without regard to conflict-of-law
           rules, except where the law of your place of residence gives you protections that cannot be waived.
         </p>
